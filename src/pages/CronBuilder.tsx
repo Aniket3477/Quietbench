@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, HelpCircle } from 'lucide-react';
 import { getNextExecutions, describeCronExpression } from '../lib/cronUtils';
 
 const PRESETS = [
@@ -122,6 +123,17 @@ export function CronBuilder() {
             <p className="text-sm text-muted-foreground italic">Fix the expression to see upcoming executions.</p>
           )}
         </div>
+      </div>
+
+      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+        <HelpCircle size={16} className="text-primary" />
+        <span className="text-sm text-muted-foreground">
+          Confused by asterisks and slashes? Read our guide on{' '}
+          <Link to="/cron-builder/syntax-explained" className="text-primary hover:underline font-semibold">
+            Cron Syntax Explained: Every Field in Plain English
+          </Link>
+          .
+        </span>
       </div>
     </div>
   );

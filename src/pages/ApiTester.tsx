@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Globe, Play, History, Trash2, AlertTriangle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Globe, Play, History, Trash2, AlertTriangle, HelpCircle } from 'lucide-react';
 import { JsonTreeView } from '../components/JsonTreeView';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -303,6 +304,17 @@ export function ApiTester() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+        <HelpCircle size={16} className="text-primary" />
+        <span className="text-sm text-muted-foreground">
+          Getting blocked by origin restrictions? Read our guide on{' '}
+          <Link to="/api-tester/what-is-cors" className="text-primary hover:underline font-semibold">
+            What is CORS and Why Does It Block My API Requests?
+          </Link>
+          .
+        </span>
       </div>
     </div>
   );

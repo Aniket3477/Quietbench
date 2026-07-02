@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Contrast, CheckCircle2, XCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Contrast, CheckCircle2, XCircle, HelpCircle } from 'lucide-react';
 
 // Color conversion and contrast utilities
 function hexToRgb(hex: string) {
@@ -223,6 +224,17 @@ export function ContrastChecker() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4 mt-2">
+        <HelpCircle size={16} className="text-primary" />
+        <span className="text-sm text-muted-foreground">
+          Confused about compliance levels? Read our guide on{' '}
+          <Link to="/contrast-checker/aa-vs-aaa" className="text-primary hover:underline font-semibold">
+            WCAG AA vs AAA: What's the Difference?
+          </Link>
+          .
+        </span>
       </div>
     </div>
   );
