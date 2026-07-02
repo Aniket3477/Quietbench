@@ -21,7 +21,7 @@ A few things I tried to get right:
 
 It's a static site, no backend, built with React/Vite. Happy to answer questions about the build or take feedback — this is a side project, not trying to sell anything.
 
-[link]
+https://quietbench.dev
 
 ---
 
@@ -47,13 +47,15 @@ Everything runs client-side in the browser — no backend, no data leaves your m
 
 ### A few implementation notes for anyone curious
 
-The cron parser was the one piece I ended up writing from scratch rather than pulling in a library — wanted predictable behavior for the "next N execution times" calculation without dragging in a dependency that didn't quite fit. Happy to talk through that if anyone's curious or has a similar use case.
+The cron parser was the one piece I ended up writing from scratch rather than pulling in a library. I wanted predictable behavior for the "next 5 execution times" calculation without dragging in a heavy dependency.
+
+Writing a cron parser from scratch is a trap, though. I immediately hit a subtle bug in how Day-of-Month and Day-of-Week restrictions interact. In standard Unix cron, if both fields are restricted (i.e. not `*`), the engine treats them as an `OR` condition, not an `AND`. My initial logic combined them with an `AND` operator, which broke schedules like `0 0 1 * 1` (which should run on the 1st of the month *or* every Monday). I caught it when sanity-checking the next execution times against public standard engines, and had to rewrite the matching logic to correctly handle the conditional `OR`/`AND` split.
 
 Built with React + Vite + Tailwind, deployed as a static site.
 
 Would genuinely appreciate feedback — especially if anything looks broken on mobile, that's the area I'm least confident in right now.
 
-[link]
+https://quietbench.dev
 
 ---
 
@@ -76,7 +78,7 @@ Everything's client-side, no account, no data sent anywhere. Built with React/Vi
 
 Would love feedback, especially on anything that feels broken or missing — this is genuinely just trying to be useful, not trying to sell anything.
 
-[link]
+https://quietbench.dev
 
 ## Sequencing recommendation
 Week 1: ship tools + meta tags + the 5 highest-intent long-tail pages. Week 2: Show HN first (it has the shortest visibility window — a post that doesn't gain traction in the first 2-3 hours effectively disappears, so timing matters: aim for a weekday, US morning Pacific time). Week 2-3: dev.to and the chosen subreddit, spaced a few days apart rather than same-day, so you're not splitting attention across three simultaneous comment threads. Ongoing from week 1: GitHub awesome-list PRs, since those don't have a "moment" the way HN/Reddit do — submit as soon as the site is stable.
