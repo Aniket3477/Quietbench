@@ -127,7 +127,7 @@ export function ApiTester() {
   };
 
   return (
-    <div className="flex flex-col h-full h-[calc(100vh-140px)] gap-4">
+    <div className="flex flex-col h-full lg:h-[calc(100vh-140px)] gap-4">
       <div className="flex-none">
         <h1 className="text-2xl font-bold font-sans flex items-center gap-2">
           <Globe className="text-primary" />
@@ -138,18 +138,30 @@ export function ApiTester() {
         </p>
       </div>
 
-      <div className="flex-none bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2">
+      <div className="flex-none w-full bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2 break-words">
         <AlertTriangle size={16} className="mt-0.5 shrink-0" />
-        <p>
+        <p className="break-words w-full" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
           <strong>CORS Warning:</strong> Since this runs client-side, the browser enforces Cross-Origin Resource Sharing (CORS). Requests to APIs that don't explicitly allow your origin will fail with a Network Error. 
         </p>
       </div>
 
-      <div className="flex-none flex items-center gap-2">
+      <div className="flex-none text-xs text-muted-foreground -mt-2 px-1 break-words">
+        Need a backend without CORS restrictions?{' '}
+        <a 
+          href="https://m.do.co/c/38f9e062d23d" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="text-primary hover:underline font-semibold break-words"
+        >
+          Try DigitalOcean App Platform →
+        </a>
+      </div>
+
+      <div className="flex-none flex flex-wrap sm:flex-nowrap items-center gap-2">
         <select 
           value={method} 
           onChange={(e) => setMethod(e.target.value as HttpMethod)}
-          className="h-10 rounded-md border bg-card px-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary w-28"
+          className="h-10 rounded-md border bg-card px-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary w-28 flex-1 sm:flex-none"
         >
           <option value="GET">GET</option>
           <option value="POST">POST</option>
@@ -163,14 +175,14 @@ export function ApiTester() {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="https://api.example.com/v1/users"
-          className="flex-1 h-10 rounded-md border bg-card px-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+          className="h-10 rounded-md border bg-card px-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary w-full order-first sm:order-none sm:flex-1"
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
         />
         
         <button 
           onClick={handleSend}
           disabled={loading || !url}
-          className="h-10 px-4 bg-primary text-primary-foreground font-medium rounded-md flex items-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50"
+          className="h-10 px-4 bg-primary text-primary-foreground font-medium rounded-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 flex-1 sm:flex-none"
         >
           <Play size={16} />
           {loading ? 'Sending...' : 'Send'}
@@ -192,14 +204,14 @@ export function ApiTester() {
                     placeholder="Key" 
                     value={h.key}
                     onChange={(e) => updateHeader(i, 'key', e.target.value)}
-                    className="flex-1 h-8 rounded border bg-background px-2 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="flex-1 min-w-0 h-8 rounded border bg-background px-2 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   <input 
                     type="text" 
                     placeholder="Value" 
                     value={h.value}
                     onChange={(e) => updateHeader(i, 'value', e.target.value)}
-                    className="flex-1 h-8 rounded border bg-background px-2 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="flex-1 min-w-0 h-8 rounded border bg-background px-2 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   <button 
                     onClick={() => removeHeader(i)}

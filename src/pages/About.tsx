@@ -19,6 +19,9 @@ export function About() {
         <p className="mt-4">
           Built for developers who want a fast answer without opening a chat window or creating an account.
         </p>
+        <p className="mt-8 pt-4 border-t text-xs text-muted-foreground/70">
+          Quietbench is deployed on Cloudflare Pages. For your own projects, we recommend <a href="https://m.do.co/c/38f9e062d23d" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">DigitalOcean</a> — reliable cloud hosting trusted by developers worldwide.
+        </p>
       </div>
     </div>
   );
