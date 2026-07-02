@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { JsonFormatter } from './pages/JsonFormatter';
+import { JsonCommonErrors } from './pages/JsonCommonErrors';
 import { RegexTester } from './pages/RegexTester';
 import { CronBuilder } from './pages/CronBuilder';
 import { ContrastChecker } from './pages/ContrastChecker';
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="json-formatter" element={<JsonFormatter />} />
+          <Route path="json-formatter/common-errors" element={<JsonCommonErrors />} />
           <Route path="regex-tester" element={<RegexTester />} />
           <Route path="cron-builder" element={<CronBuilder />} />
           <Route path="contrast-checker" element={<ContrastChecker />} />

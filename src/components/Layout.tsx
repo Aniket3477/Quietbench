@@ -12,6 +12,7 @@ export function Layout() {
     const titles: Record<string, string> = {
       '/': 'Quietbench | Developer Utilities',
       '/json-formatter': 'JSON Formatter - Quietbench',
+      '/json-formatter/common-errors': 'Common JSON Syntax Errors and How to Fix Them',
       '/regex-tester': 'Regex Tester - Quietbench',
       '/cron-builder': 'Cron Builder - Quietbench',
       '/contrast-checker': 'Contrast Checker - Quietbench',
@@ -20,6 +21,23 @@ export function Layout() {
       '/contact': 'Contact - Quietbench',
     };
     document.title = titles[location.pathname] || 'Quietbench';
+
+    const descriptions: Record<string, string> = {
+      '/json-formatter/common-errors': 'Learn the most common JSON syntax errors with examples and fixes. Validate your JSON instantly with our free tool.',
+    };
+
+    const description = descriptions[location.pathname];
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (description) {
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.setAttribute('name', 'description');
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.setAttribute('content', description);
+    } else if (metaDesc) {
+      metaDesc.setAttribute('content', 'Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser.');
+    }
   }, [location]);
 
   return (

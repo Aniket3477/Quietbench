@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Download, FileJson } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Download, FileJson, HelpCircle } from 'lucide-react';
 import { CopyButton } from '../components/CopyButton';
 import { JsonTreeView } from '../components/JsonTreeView';
 
@@ -171,6 +172,17 @@ export function JsonFormatter() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+        <HelpCircle size={16} className="text-primary" />
+        <span className="text-sm text-muted-foreground">
+          Struggling with syntax errors? Read our guide on{' '}
+          <Link to="/json-formatter/common-errors" className="text-primary hover:underline font-semibold">
+            Common JSON Syntax Errors and How to Fix Them
+          </Link>
+          .
+        </span>
       </div>
     </div>
   );

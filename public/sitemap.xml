@@ -13,6 +13,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://quietbench.dev/json-formatter/common-errors</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://quietbench.dev/regex-tester</loc>
     <lastmod>2026-07-01</lastmod>
     <changefreq>monthly</changefreq>
