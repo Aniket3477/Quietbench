@@ -9,6 +9,7 @@ import { Home } from './pages/Home';
 import { JsonFormatter } from './pages/JsonFormatter';
 import { JsonCommonErrors } from './pages/JsonCommonErrors';
 import { RegexTester } from './pages/RegexTester';
+import { RegexCheatSheet } from './pages/RegexCheatSheet';
 import { CronBuilder } from './pages/CronBuilder';
 import { ContrastChecker } from './pages/ContrastChecker';
 import { ApiTester } from './pages/ApiTester';
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="json-formatter" element={<JsonFormatter />} />
           <Route path="json-formatter/common-errors" element={<JsonCommonErrors />} />
           <Route path="regex-tester" element={<RegexTester />} />
+          <Route path="regex-tester/cheat-sheet" element={<RegexCheatSheet />} />
           <Route path="cron-builder" element={<CronBuilder />} />
           <Route path="contrast-checker" element={<ContrastChecker />} />
           <Route path="api-tester" element={<ApiTester />} />

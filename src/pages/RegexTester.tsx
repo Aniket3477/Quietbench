@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { Regex, Code } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Regex, Code, HelpCircle } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const PRESETS = [
@@ -284,6 +285,15 @@ export function RegexTester() {
                   <span className="font-mono text-xs opacity-0 group-hover:opacity-100 transition-opacity text-primary">Load</span>
                 </button>
               ))}
+            </div>
+            <div className="mt-4 pt-3 border-t">
+              <Link 
+                to="/regex-tester/cheat-sheet" 
+                className="text-xs text-primary hover:underline font-semibold flex items-center gap-1.5"
+              >
+                <HelpCircle size={14} />
+                Detailed Pattern Explanations
+              </Link>
             </div>
           </div>
         </div>

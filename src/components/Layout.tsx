@@ -14,6 +14,7 @@ export function Layout() {
       '/json-formatter': 'JSON Formatter - Quietbench',
       '/json-formatter/common-errors': 'Common JSON Syntax Errors and How to Fix Them',
       '/regex-tester': 'Regex Tester - Quietbench',
+      '/regex-tester/cheat-sheet': 'Regex Cheat Sheet: Common Patterns Explained',
       '/cron-builder': 'Cron Builder - Quietbench',
       '/contrast-checker': 'Contrast Checker - Quietbench',
       '/api-tester': 'API Tester - Quietbench',
@@ -24,6 +25,7 @@ export function Layout() {
 
     const descriptions: Record<string, string> = {
       '/json-formatter/common-errors': 'Learn the most common JSON syntax errors with examples and fixes. Validate your JSON instantly with our free tool.',
+      '/regex-tester/cheat-sheet': 'A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.',
     };
 
     const description = descriptions[location.pathname];
