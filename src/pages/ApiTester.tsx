@@ -139,27 +139,22 @@ export function ApiTester() {
       </div>
 
       <div 
-        className="flex-none w-full bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2 max-w-full overflow-hidden min-w-0"
-        style={{ maxWidth: '100%', minWidth: 0, overflow: 'hidden', overflowWrap: 'break-word', wordBreak: 'break-word', whiteSpace: 'normal' }}
+        className="flex-none w-full bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2 overflow-hidden"
       >
-        <AlertTriangle size={16} className="mt-0.5 shrink-0" style={{ maxWidth: '100%', overflow: 'hidden' }} />
-        <p className="w-full text-sm" style={{ whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word', maxWidth: '100%', overflow: 'hidden' }}>
+        <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+        <p className="text-sm break-words min-w-0">
           <strong>CORS Warning:</strong> Since this runs client-side, the browser enforces Cross-Origin Resource Sharing (CORS). Requests to APIs that don't explicitly allow your origin will fail with a Network Error. 
         </p>
       </div>
 
-      <div 
-        className="flex-none text-xs text-muted-foreground -mt-2 px-1 max-w-full overflow-hidden"
-        style={{ maxWidth: '100%', overflow: 'hidden', display: 'block', width: '100%' }}
-      >
-        <p style={{ display: 'block', width: '100%', whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+      <div className="flex-none text-xs text-muted-foreground -mt-2 px-1">
+        <p>
           Need a backend without CORS restrictions?{' '}
           <a 
             href="https://m.do.co/c/38f9e062d23d" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="text-primary hover:underline font-semibold break-words"
-            style={{ display: 'inline-block', whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word' }}
+            className="text-primary hover:underline font-semibold"
           >
             Try DigitalOcean App Platform →
           </a>

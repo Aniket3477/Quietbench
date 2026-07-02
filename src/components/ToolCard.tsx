@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { LucideIcon } from 'lucide-react';
 
 interface ToolCardProps {
+  key?: string;
   title: string;
   description: string;
   icon: LucideIcon;

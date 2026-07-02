@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Contrast, CheckCircle2, XCircle, HelpCircle } from 'lucide-react';
 
 // Color conversion and contrast utilities
 function hexToRgb(hex: string) {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
+  const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+  const fullHex = hex.replace(shorthandRegex, (_, r, g, b) => r + r + g + g + b + b);
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(fullHex);
   return result ? {
     r: parseInt(result[1], 16),
     g: parseInt(result[2], 16),
@@ -54,7 +57,10 @@ function adjustColor(hex: string, amount: number) {
 }
 
 function findPassingColor(fg: string, bg: string, targetRatio: number) {
-  const bgLum = getLuminance(hexToRgb(bg)!.r, hexToRgb(bg)!.g, hexToRgb(bg)!.b);
+  const bgRgb = hexToRgb(bg);
+  const fgRgb = hexToRgb(fg);
+  if (!bgRgb || !fgRgb) return null;
+  const bgLum = getLuminance(bgRgb.r, bgRgb.g, bgRgb.b);
   // Determine if we should darken or lighten fg
   const isBgLight = bgLum > 0.5;
   
@@ -167,11 +173,11 @@ export function ContrastChecker() {
           <div className="w-full mt-6 grid grid-cols-2 gap-4">
             <div className="border rounded p-3 text-center">
               <div className="text-sm text-muted-foreground mb-1">WCAG AA</div>
-              <div className="flex items-center justify-center gap-4">
-                <div className="flex items-center gap-1 text-sm font-medium">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium">
                   Normal: {aaNormal ? <CheckCircle2 size={16} className="text-green-500" /> : <XCircle size={16} className="text-destructive" />}
                 </div>
-                <div className="flex items-center gap-1 text-sm font-medium">
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium">
                   Large: {aaLarge ? <CheckCircle2 size={16} className="text-green-500" /> : <XCircle size={16} className="text-destructive" />}
                 </div>
               </div>
@@ -179,11 +185,11 @@ export function ContrastChecker() {
             
             <div className="border rounded p-3 text-center">
               <div className="text-sm text-muted-foreground mb-1">WCAG AAA</div>
-              <div className="flex items-center justify-center gap-4">
-                <div className="flex items-center gap-1 text-sm font-medium">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium">
                   Normal: {aaaNormal ? <CheckCircle2 size={16} className="text-green-500" /> : <XCircle size={16} className="text-destructive" />}
                 </div>
-                <div className="flex items-center gap-1 text-sm font-medium">
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium">
                   Large: {aaaLarge ? <CheckCircle2 size={16} className="text-green-500" /> : <XCircle size={16} className="text-destructive" />}
                 </div>
               </div>
@@ -210,7 +216,7 @@ export function ContrastChecker() {
           style={{ backgroundColor: bgColor, color: fgColor }}
         >
           <div className="max-w-2xl mx-auto space-y-6">
-            <h2 className="text-4xl font-bold" style={{ color: fgColor }}>Large Text (24pt or 18pt bold)</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold" style={{ color: fgColor }}>Large Text (24pt or 18pt bold)</h2>
             <p className="text-base leading-relaxed" style={{ color: fgColor }}>
               This is normal text (14pt). The Web Content Accessibility Guidelines (WCAG) dictate that normal text should have a contrast ratio of at least 4.5:1 to meet AA standards. Large text requires a slightly lower ratio of 3:1. High contrast makes interfaces easier to read for everyone.
             </p>

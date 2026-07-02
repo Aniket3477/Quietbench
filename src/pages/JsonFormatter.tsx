@@ -62,7 +62,7 @@ export function JsonFormatter() {
   };
 
   return (
-    <div className="flex flex-col h-full h-[calc(100vh-140px)] gap-4">
+    <div className="flex flex-col lg:h-[calc(100vh-140px)] gap-4">
       <div className="flex-none">
         <h1 className="text-2xl font-bold font-sans flex items-center gap-2">
           <FileJson className="text-primary" />

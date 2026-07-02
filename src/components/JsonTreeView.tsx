@@ -3,6 +3,7 @@ import { ChevronRight, ChevronDown } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 interface JsonNodeProps {
+  key?: string | number;
   label?: string;
   data: any;
   isLast: boolean;
