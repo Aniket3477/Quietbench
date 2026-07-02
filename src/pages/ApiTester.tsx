@@ -138,30 +138,39 @@ export function ApiTester() {
         </p>
       </div>
 
-      <div className="flex-none w-full bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2 break-words">
-        <AlertTriangle size={16} className="mt-0.5 shrink-0" />
-        <p className="break-words w-full" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+      <div 
+        className="flex-none w-full bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2 max-w-full overflow-hidden min-w-0"
+        style={{ maxWidth: '100%', minWidth: 0, overflow: 'hidden', overflowWrap: 'break-word', wordBreak: 'break-word', whiteSpace: 'normal' }}
+      >
+        <AlertTriangle size={16} className="mt-0.5 shrink-0" style={{ maxWidth: '100%', overflow: 'hidden' }} />
+        <p className="w-full text-sm" style={{ whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word', maxWidth: '100%', overflow: 'hidden' }}>
           <strong>CORS Warning:</strong> Since this runs client-side, the browser enforces Cross-Origin Resource Sharing (CORS). Requests to APIs that don't explicitly allow your origin will fail with a Network Error. 
         </p>
       </div>
 
-      <div className="flex-none text-xs text-muted-foreground -mt-2 px-1 break-words">
-        Need a backend without CORS restrictions?{' '}
-        <a 
-          href="https://m.do.co/c/38f9e062d23d" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="text-primary hover:underline font-semibold break-words"
-        >
-          Try DigitalOcean App Platform →
-        </a>
+      <div 
+        className="flex-none text-xs text-muted-foreground -mt-2 px-1 max-w-full overflow-hidden"
+        style={{ maxWidth: '100%', overflow: 'hidden', display: 'block', width: '100%' }}
+      >
+        <p style={{ display: 'block', width: '100%', whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+          Need a backend without CORS restrictions?{' '}
+          <a 
+            href="https://m.do.co/c/38f9e062d23d" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-primary hover:underline font-semibold break-words"
+            style={{ display: 'inline-block', whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word' }}
+          >
+            Try DigitalOcean App Platform →
+          </a>
+        </p>
       </div>
 
-      <div className="flex-none flex flex-wrap sm:flex-nowrap items-center gap-2">
+      <div className="flex-none flex flex-wrap sm:flex-nowrap items-center gap-2 w-full">
         <select 
           value={method} 
           onChange={(e) => setMethod(e.target.value as HttpMethod)}
-          className="h-10 rounded-md border bg-card px-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary w-28 flex-1 sm:flex-none"
+          className="h-10 rounded-md border bg-card px-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary w-[calc(50%-4px)] sm:w-28 order-2 sm:order-none flex-1 sm:flex-none"
         >
           <option value="GET">GET</option>
           <option value="POST">POST</option>
@@ -175,17 +184,17 @@ export function ApiTester() {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="https://api.example.com/v1/users"
-          className="h-10 rounded-md border bg-card px-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary w-full order-first sm:order-none sm:flex-1"
+          className="h-10 rounded-md border bg-card px-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary w-full order-1 sm:order-none sm:flex-1 min-w-0"
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
         />
         
         <button 
           onClick={handleSend}
           disabled={loading || !url}
-          className="h-10 px-4 bg-primary text-primary-foreground font-medium rounded-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 flex-1 sm:flex-none"
+          className="h-10 bg-primary text-primary-foreground font-medium rounded-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 w-[calc(50%-4px)] min-w-[80px] sm:w-auto sm:min-w-0 sm:px-4 order-3 sm:order-none flex-1 sm:flex-none"
         >
-          <Play size={16} />
-          {loading ? 'Sending...' : 'Send'}
+          <Play size={16} className="shrink-0" />
+          <span className="shrink-0">{loading ? '...' : 'Send'}</span>
         </button>
       </div>
 
