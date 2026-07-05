@@ -1,20 +1,78 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Quietbench
 
-# Run and deploy your AI Studio app
+Free, no-signup developer utilities — JSON formatting, regex testing, cron scheduling, contrast checking, and API testing, all in one place.
 
-This contains everything you need to run your app locally.
+**Live site:** [quietbench.dev](https://quietbench.dev)
 
-View your app in AI Studio: https://ai.studio/apps/3ad5e1a8-94a0-4e79-85d4-53c8c66006bc
+## Why
 
-## Run Locally
+Most bookmarked dev-tool sites get slower and more ad-heavy over time, or start gating basic features behind an account. Quietbench is a small collection of the utilities I reach for most often, built to stay fast, free, and signup-free.
 
-**Prerequisites:**  Node.js
+## Tools
 
+- **JSON Formatter** — format, validate, and minify JSON with a collapsible tree view
+- **Regex Tester** — live match highlighting with a plain-English breakdown of what your pattern does
+- **Cron Builder** — build cron expressions visually and preview the next 5 run times
+- **Contrast Checker** — check color pairs against WCAG AA/AAA thresholds with suggested fixes
+- **API Tester** — send HTTP requests directly from the browser, with headers, body, and request history
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Everything runs client-side. No accounts, no server-side data storage.
+
+## Tech stack
+
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for build tooling
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [React Router](https://reactrouter.com/) for routing
+- [Zustand](https://github.com/pmndrs/zustand) for state management
+- Deployed on [Cloudflare Pages](https://pages.cloudflare.com/)
+
+## Running locally
+
+**Prerequisites:** Node.js 20+
+
+```bash
+# Install dependencies
+npm install
+
+# Start the dev server
+npm run dev
+
+# Type-check
+npm run lint
+
+# Build for production
+npm run build
+
+# Preview the production build locally
+npm run preview
+```
+
+## Deployment
+
+The site deploys to Cloudflare Pages:
+
+```bash
+npm run deploy
+```
+
+This runs a production build and publishes the `dist/` folder via Wrangler.
+
+## Project structure
+
+```
+src/
+  components/   # Shared UI components
+  lib/          # Utility functions (cron parsing, etc.)
+  pages/        # Route-level pages, one per tool + supporting content pages
+  store/        # Zustand stores (theme, toasts)
+public/         # Static assets, favicons, redirects, headers config
+```
+
+## Contributing
+
+Found a bug or an edge case one of the tools gets wrong? Feel free to open an issue or a pull request.
+
+## License
+
+All rights reserved, unless stated otherwise.
