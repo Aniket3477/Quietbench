@@ -10,7 +10,7 @@ export function Layout() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Quietbench | Developer Utilities',
+      '/': 'Quietbench — Free Developer Tools: JSON Formatter, Regex Tester, Cron Builder & More',
       '/json-formatter': 'JSON Formatter - Quietbench',
       '/json-formatter/common-errors': 'Common JSON Syntax Errors and How to Fix Them',
       '/regex-tester': 'Regex Tester - Quietbench',
@@ -23,10 +23,12 @@ export function Layout() {
       '/api-tester/what-is-cors': 'What is CORS and Why Does It Block API Requests?',
       '/about': 'About - Quietbench',
       '/contact': 'Contact - Quietbench',
+      '/privacy-policy': 'Privacy Policy — Quietbench',
     };
     document.title = titles[location.pathname] || 'Quietbench';
 
     const descriptions: Record<string, string> = {
+      '/': 'Free browser-based developer utilities. JSON formatter, regex tester, cron expression builder, WCAG contrast checker, and API tester. No signup, no tracking, runs entirely in your browser.',
       '/json-formatter/common-errors': 'Learn the most common JSON syntax errors with examples and fixes. Validate your JSON instantly with our free tool.',
       '/regex-tester/cheat-sheet': 'A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.',
       '/cron-builder/syntax-explained': 'Understand cron syntax with simple explanations for every field. Includes special characters, common schedules, and examples. Build cron expressions with our free tool.',
@@ -62,6 +64,7 @@ export function Layout() {
             <div className="flex gap-4">
               <Link to="/about" className="hover:text-primary transition-colors">About</Link>
               <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
+              <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
             </div>
           </div>
         </footer>
