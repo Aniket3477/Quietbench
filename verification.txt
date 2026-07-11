@@ -1,0 +1,50 @@
+﻿=== /json-formatter ===
+TITLE: <title>JSON Formatter - Quietbench</title>
+DESC: <meta name="description" content="Format, validate, and minify JSON data instantly in your browser. Supports tree view, configurable indentation, and file download. Free, no signup required.">
+H1 found (length: 638 chars)
+
+=== /regex-tester ===
+TITLE: <title>Regex Tester - Quietbench</title>
+DESC: <meta name="description" content="Test regular expressions with live match highlighting, capture group inspection, and plain-English pattern explanations. Free browser-based regex tool.">
+H1 found (length: 515 chars)
+
+=== /cron-builder ===
+TITLE: <title>Cron Builder - Quietbench</title>
+DESC: <meta name="description" content="Build and parse cron schedule expressions visually. See the next 5 execution times instantly. Free browser-based cron tool, no signup required.">
+H1 found (length: 409 chars)
+
+=== /contrast-checker ===
+TITLE: <title>Contrast Checker - Quietbench</title>
+DESC: <meta name="description" content="Check WCAG color contrast ratios with live previews and AA/AAA compliance results. Get auto-suggested passing colors. Free browser-based accessibility tool.">
+H1 found (length: 430 chars)
+
+=== /api-tester ===
+TITLE: <title>API Tester - Quietbench</title>
+DESC: <meta name="description" content="Send HTTP requests (GET, POST, PUT, DELETE) directly from your browser. Inspect response headers, status codes, and JSON bodies. Free, no signup required.">
+H1 found (length: 466 chars)
+
+=== /json-formatter/common-errors ===
+TITLE: <title>Common JSON Syntax Errors and How to Fix Them</title>
+DESC: <meta name="description" content="Learn the most common JSON syntax errors with examples and fixes. Validate your JSON instantly with our free tool.">
+H1 found (length: 139 chars)
+
+=== /regex-tester/cheat-sheet ===
+TITLE: <title>Regex Cheat Sheet: Common Patterns Explained</title>
+DESC: <meta name="description" content="A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.">
+H1 found (length: 138 chars)
+
+=== /cron-builder/syntax-explained ===
+TITLE: <title>Cron Syntax Explained: Every Field in Plain English</title>
+DESC: <meta name="description" content="Understand cron syntax with simple explanations for every field. Includes special characters, common schedules, and examples. Build cron expressions with our free tool.">
+H1 found (length: 145 chars)
+
+=== /contrast-checker/aa-vs-aaa ===
+TITLE: <title>WCAG AA vs AAA Color Contrast: What's the Difference?</title>
+DESC: <meta name="description" content="Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.">
+H1 found (length: 132 chars)
+
+=== /api-tester/what-is-cors ===
+TITLE: <title>"No 'Access-Control-Allow-Origin' header is present" ΓÇö what it means and how to fix it</title>
+DESC: <meta name="description" content="Learn how to fix the &quot;No Access-Control-Allow-Origin header is present&quot; console error, why your browser blocks CORS requests, and how to configure your server.">
+H1 found (length: 182 chars)
+

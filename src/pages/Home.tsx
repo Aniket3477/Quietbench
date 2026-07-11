@@ -38,7 +38,7 @@ export function Home() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight mb-3">Quietbench</h1>
+        <h1 className="text-3xl font-bold tracking-tight mb-3">Free Developer Utilities</h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
           Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser without sending data to a server.
         </p>

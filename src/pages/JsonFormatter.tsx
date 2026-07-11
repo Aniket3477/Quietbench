@@ -174,12 +174,21 @@ export function JsonFormatter() {
         </div>
       </div>
 
-      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
-        <HelpCircle size={16} className="text-primary" />
+      <div className="flex-none flex flex-col items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+        <div className="flex items-center gap-2">
+          <HelpCircle size={16} className="text-primary" />
+          <span className="text-sm text-muted-foreground">
+            Struggling with syntax errors? Read our guide on{' '}
+            <Link to="/json-formatter/common-errors" className="text-primary hover:underline font-semibold">
+              Common JSON Syntax Errors and How to Fix Them
+            </Link>
+            .
+          </span>
+        </div>
         <span className="text-sm text-muted-foreground">
-          Struggling with syntax errors? Read our guide on{' '}
-          <Link to="/json-formatter/common-errors" className="text-primary hover:underline font-semibold">
-            Common JSON Syntax Errors and How to Fix Them
+          Getting a Python <code className="bg-muted px-1 rounded text-xs font-mono">TypeError</code>? See{' '}
+          <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-semibold">
+            The JSON object must be str, bytes or bytearray
           </Link>
           .
         </span>

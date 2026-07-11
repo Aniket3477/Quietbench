@@ -178,6 +178,17 @@ export function JsonCommonErrors() {
 
       </div>
 
+      {/* Cross-link to Python TypeError page */}
+      <div className="flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+        <span className="text-sm text-muted-foreground">
+          Getting a Python error instead? See our guide on{' '}
+          <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-semibold">
+            the "must be str, bytes or bytearray" TypeError
+          </Link>
+          .
+        </span>
+      </div>
+
       {/* CTA Section */}
       <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-center flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="text-left">

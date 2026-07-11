@@ -10,9 +10,10 @@ export function Layout() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Quietbench — Free Developer Tools: JSON Formatter, Regex Tester, Cron Builder & More',
+      '/': 'Quietbench — Free Developer Utilities',
       '/json-formatter': 'JSON Formatter - Quietbench',
       '/json-formatter/common-errors': 'Common JSON Syntax Errors and How to Fix Them',
+      '/json-formatter/json-object-must-be-str': 'Fix: JSON object must be str, bytes or bytearray',
       '/regex-tester': 'Regex Tester - Quietbench',
       '/regex-tester/cheat-sheet': 'Regex Cheat Sheet: Common Patterns Explained',
       '/cron-builder': 'Cron Builder - Quietbench',
@@ -20,7 +21,7 @@ export function Layout() {
       '/contrast-checker': 'Contrast Checker - Quietbench',
       '/contrast-checker/aa-vs-aaa': 'WCAG AA vs AAA Color Contrast: What\'s the Difference?',
       '/api-tester': 'API Tester - Quietbench',
-      '/api-tester/what-is-cors': 'What is CORS and Why Does It Block API Requests?',
+      '/api-tester/what-is-cors': '"No \'Access-Control-Allow-Origin\' header is present" — what it means and how to fix it',
       '/about': 'About - Quietbench',
       '/contact': 'Contact - Quietbench',
       '/privacy-policy': 'Privacy Policy — Quietbench',
@@ -28,12 +29,18 @@ export function Layout() {
     document.title = titles[location.pathname] || 'Quietbench';
 
     const descriptions: Record<string, string> = {
-      '/': 'Free browser-based developer utilities. JSON formatter, regex tester, cron expression builder, WCAG contrast checker, and API tester. No signup, no tracking, runs entirely in your browser.',
+      '/': 'Free, no-signup developer tools: JSON formatter, regex tester, cron builder, contrast checker & API tester. Runs in your browser.',
+      '/json-formatter': 'Format, validate, and minify JSON data instantly in your browser. Supports tree view, configurable indentation, and file download. Free, no signup required.',
+      '/regex-tester': 'Test regular expressions with live match highlighting, capture group inspection, and plain-English pattern explanations. Free browser-based regex tool.',
+      '/cron-builder': 'Build and parse cron schedule expressions visually. See the next 5 execution times instantly. Free browser-based cron tool, no signup required.',
+      '/contrast-checker': 'Check WCAG color contrast ratios with live previews and AA/AAA compliance results. Get auto-suggested passing colors. Free browser-based accessibility tool.',
+      '/api-tester': 'Send HTTP requests (GET, POST, PUT, DELETE) directly from your browser. Inspect response headers, status codes, and JSON bodies. Free, no signup required.',
       '/json-formatter/common-errors': 'Learn the most common JSON syntax errors with examples and fixes. Validate your JSON instantly with our free tool.',
+      '/json-formatter/json-object-must-be-str': 'Fix Python\'s TypeError: the JSON object must be str, bytes or bytearray, not X. Covers dict, list, file object, and API response cases with code examples.',
       '/regex-tester/cheat-sheet': 'A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.',
       '/cron-builder/syntax-explained': 'Understand cron syntax with simple explanations for every field. Includes special characters, common schedules, and examples. Build cron expressions with our free tool.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
-      '/api-tester/what-is-cors': 'CORS explained in plain English — why it happens, what the error means, and how to fix it. Test your APIs directly in the browser with our free API tester.',
+      '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
     };
 
     const description = descriptions[location.pathname];
