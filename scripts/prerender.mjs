@@ -14,24 +14,12 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { ROUTE_PATHS } from './routes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
 
-const ROUTES = [
-  '/',
-  '/json-formatter',
-  '/regex-tester',
-  '/cron-builder',
-  '/contrast-checker',
-  '/api-tester',
-  '/json-formatter/common-errors',
-  '/json-formatter/json-object-must-be-str',
-  '/regex-tester/cheat-sheet',
-  '/cron-builder/syntax-explained',
-  '/contrast-checker/aa-vs-aaa',
-  '/api-tester/what-is-cors',
-];
+const ROUTES = ROUTE_PATHS;
 
 async function prerender() {
   console.log('\n🔍 Starting prerender of', ROUTES.length, 'routes...\n');

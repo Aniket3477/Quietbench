@@ -9,6 +9,7 @@ import { Home } from './pages/Home';
 import { JsonFormatter } from './pages/JsonFormatter';
 import { JsonCommonErrors } from './pages/JsonCommonErrors';
 import { JsonMustBeStr } from './pages/JsonMustBeStr';
+import { JsonTrailingComma } from './pages/JsonTrailingComma';
 import { RegexTester } from './pages/RegexTester';
 import { RegexCheatSheet } from './pages/RegexCheatSheet';
 import { CronBuilder } from './pages/CronBuilder';
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="json-formatter" element={<JsonFormatter />} />
           <Route path="json-formatter/common-errors" element={<JsonCommonErrors />} />
           <Route path="json-formatter/json-object-must-be-str" element={<JsonMustBeStr />} />
+          <Route path="json-formatter/trailing-comma-not-allowed" element={<JsonTrailingComma />} />
           <Route path="regex-tester" element={<RegexTester />} />
           <Route path="regex-tester/cheat-sheet" element={<RegexCheatSheet />} />
           <Route path="cron-builder" element={<CronBuilder />} />

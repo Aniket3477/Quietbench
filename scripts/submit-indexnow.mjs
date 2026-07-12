@@ -2,26 +2,16 @@
  * IndexNow URL submission script for quietbench.dev
  *
  * Sends a list of site URLs to IndexNow search engines to request instant crawling.
+ * URLs are derived from the shared routes module — no manual list to maintain.
  */
+
+import { ROUTE_PATHS, SITE_URL } from './routes.mjs';
 
 const KEY = 'eac180c866929c68c4604b88cdb0141e';
 const HOST = 'quietbench.dev';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
-const URLS = [
-  'https://quietbench.dev/',
-  'https://quietbench.dev/json-formatter',
-  'https://quietbench.dev/regex-tester',
-  'https://quietbench.dev/cron-builder',
-  'https://quietbench.dev/contrast-checker',
-  'https://quietbench.dev/api-tester',
-  'https://quietbench.dev/json-formatter/common-errors',
-  'https://quietbench.dev/json-formatter/json-object-must-be-str',
-  'https://quietbench.dev/regex-tester/cheat-sheet',
-  'https://quietbench.dev/cron-builder/syntax-explained',
-  'https://quietbench.dev/contrast-checker/aa-vs-aaa',
-  'https://quietbench.dev/api-tester/what-is-cors',
-];
+const URLS = ROUTE_PATHS.map(p => p === '/' ? `${SITE_URL}/` : `${SITE_URL}${p}`);
 
 async function submitToIndexNow() {
   console.log('🚀 Submitting URLs to IndexNow...');

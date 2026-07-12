@@ -178,15 +178,25 @@ export function JsonCommonErrors() {
 
       </div>
 
-      {/* Cross-link to Python TypeError page */}
-      <div className="flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
-        <span className="text-sm text-muted-foreground">
-          Getting a Python error instead? See our guide on{' '}
-          <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-semibold">
-            the "must be str, bytes or bytearray" TypeError
-          </Link>
-          .
-        </span>
+      {/* Cross-links to related pages */}
+      <div className="flex flex-col sm:flex-row items-stretch gap-2">
+        <div className="flex-1 flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+          <span className="text-sm text-muted-foreground">
+            Getting a Python error instead? See our guide on{' '}
+            <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-semibold">
+              the "must be str, bytes or bytearray" TypeError
+            </Link>
+            .
+          </span>
+        </div>
+        <div className="flex-1 flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+          <span className="text-sm text-muted-foreground">
+            Need the deep dive on trailing commas?{' '}
+            <Link to="/json-formatter/trailing-comma-not-allowed" className="text-primary hover:underline font-semibold">
+              Why JSON forbids trailing commas (RFC 8259)
+            </Link>
+          </span>
+        </div>
       </div>
 
       {/* CTA Section */}
