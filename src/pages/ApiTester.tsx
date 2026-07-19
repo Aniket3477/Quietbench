@@ -136,6 +136,10 @@ export function ApiTester() {
         <p className="text-muted-foreground mt-1">
           Send HTTP requests directly from your browser.
         </p>
+        <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
+          <span className="font-semibold text-foreground">Guides:</span>
+          <Link to="/api-tester/what-is-cors" className="text-primary hover:underline font-medium">Understanding CORS & "Access-Control-Allow-Origin" Errors</Link>
+        </div>
       </div>
 
       <div 
@@ -323,7 +327,7 @@ export function ApiTester() {
       </div>
 
       <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
-        <HelpCircle size={16} className="text-primary" />
+        <HelpCircle size={16} className="text-primary shrink-0" />
         <span className="text-sm text-muted-foreground">
           Getting blocked by origin restrictions? Read our guide on{' '}
           <Link to="/api-tester/what-is-cors" className="text-primary hover:underline font-semibold">

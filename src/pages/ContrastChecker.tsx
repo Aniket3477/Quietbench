@@ -121,6 +121,10 @@ export function ContrastChecker() {
         <p className="text-muted-foreground mt-1">
           Check contrast ratios and ensure your colors are accessible.
         </p>
+        <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
+          <span className="font-semibold text-foreground">Guides:</span>
+          <Link to="/contrast-checker/aa-vs-aaa" className="text-primary hover:underline font-medium">WCAG AA vs AAA Color Contrast Difference</Link>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -233,7 +237,7 @@ export function ContrastChecker() {
       </div>
 
       <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4 mt-2">
-        <HelpCircle size={16} className="text-primary" />
+        <HelpCircle size={16} className="text-primary shrink-0" />
         <span className="text-sm text-muted-foreground">
           Confused about compliance levels? Read our guide on{' '}
           <Link to="/contrast-checker/aa-vs-aaa" className="text-primary hover:underline font-semibold">

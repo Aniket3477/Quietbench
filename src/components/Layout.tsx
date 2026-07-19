@@ -43,19 +43,215 @@ export function Layout() {
       '/cron-builder/syntax-explained': 'Understand cron syntax with simple explanations for every field. Includes special characters, common schedules, and examples. Build cron expressions with our free tool.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
       '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
+      '/about': 'Quietbench is a collection of 5 free, privacy-first developer utilities—including formatting, regex, cron, accessibility, and API testing tools.',
+      '/contact': 'Get in touch with the Quietbench team. We welcome your feedback, bug reports, and suggestions for improving our client-side developer tools.',
+      '/privacy-policy': 'Quietbench is a 100% serverless, local-first site. All tools run entirely in your browser; we never collect, store, or transmit your data.',
     };
 
-    const description = descriptions[location.pathname];
+    const title = titles[location.pathname] || 'Quietbench';
+    const description = descriptions[location.pathname] || 'Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser.';
+    
     let metaDesc = document.querySelector('meta[name="description"]');
-    if (description) {
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.setAttribute('name', 'description');
-        document.head.appendChild(metaDesc);
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', description);
+
+    // Set canonical link tag
+    const SITE_URL = 'https://quietbench.dev';
+    const canonicalPath = location.pathname === '/'
+      ? '/'
+      : `${location.pathname.replace(/\/+$/, '')}/`;
+    const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    // Set Open Graph & Twitter Card tags
+    const metaTags = [
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: canonicalUrl },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:image', content: 'https://quietbench.dev/og-image.png' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+    ];
+
+    metaTags.forEach(tag => {
+      let element: Element | null = null;
+      if ('property' in tag) {
+        element = document.querySelector(`meta[property="${tag.property}"]`);
+        if (!element) {
+          element = document.createElement('meta');
+          element.setAttribute('property', tag.property);
+          document.head.appendChild(element);
+        }
+      } else {
+        element = document.querySelector(`meta[name="${tag.name}"]`);
+        if (!element) {
+          element = document.createElement('meta');
+          element.setAttribute('name', tag.name);
+          document.head.appendChild(element);
+        }
       }
-      metaDesc.setAttribute('content', description);
-    } else if (metaDesc) {
-      metaDesc.setAttribute('content', 'Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser.');
+      element.setAttribute('content', tag.content);
+    });
+
+    // Inject/replace structured JSON-LD data
+    let schemaData: any = null;
+    const pathname = location.pathname;
+
+    if (pathname === '/') {
+      schemaData = [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Quietbench",
+          "url": "https://quietbench.dev/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Quietbench",
+          "url": "https://quietbench.dev/"
+        }
+      ];
+    } else if ([
+      '/json-formatter',
+      '/regex-tester',
+      '/cron-builder',
+      '/contrast-checker',
+      '/api-tester'
+    ].includes(pathname)) {
+      const toolNameMap: Record<string, string> = {
+        '/json-formatter': 'JSON Formatter',
+        '/regex-tester': 'Regex Tester',
+        '/cron-builder': 'Cron Builder',
+        '/contrast-checker': 'Contrast Checker',
+        '/api-tester': 'API Tester'
+      };
+      schemaData = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": toolNameMap[pathname] || title,
+        "url": canonicalUrl,
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": description
+      };
+    } else if ([
+      '/json-formatter/common-errors',
+      '/json-formatter/json-object-must-be-str',
+      '/json-formatter/trailing-comma-not-allowed',
+      '/regex-tester/cheat-sheet',
+      '/cron-builder/syntax-explained',
+      '/contrast-checker/aa-vs-aaa',
+      '/api-tester/what-is-cors'
+    ].includes(pathname)) {
+      let parentPath = '';
+      let parentName = '';
+      if (pathname.startsWith('/json-formatter/')) {
+        parentPath = '/json-formatter';
+        parentName = 'JSON Formatter';
+      } else if (pathname.startsWith('/regex-tester/')) {
+        parentPath = '/regex-tester';
+        parentName = 'Regex Tester';
+      } else if (pathname.startsWith('/cron-builder/')) {
+        parentPath = '/cron-builder';
+        parentName = 'Cron Builder';
+      } else if (pathname.startsWith('/contrast-checker/')) {
+        parentPath = '/contrast-checker';
+        parentName = 'Contrast Checker';
+      } else if (pathname.startsWith('/api-tester/')) {
+        parentPath = '/api-tester';
+        parentName = 'API Tester';
+      }
+
+      schemaData = [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": title,
+          "description": description,
+          "url": canonicalUrl,
+          "mainEntityOfPage": canonicalUrl,
+          "author": {
+            "@type": "Organization",
+            "name": "Quietbench"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Quietbench",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://quietbench.dev/og-image.png"
+            }
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://quietbench.dev/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": parentName,
+              "item": `https://quietbench.dev${parentPath}/`
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": title,
+              "item": canonicalUrl
+            }
+          ]
+        }
+      ];
+    } else if ([
+      '/about',
+      '/contact',
+      '/privacy-policy'
+    ].includes(pathname)) {
+      schemaData = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": description,
+        "url": canonicalUrl
+      };
+    }
+
+    let jsonLdScript = document.querySelector('script[data-seo-jsonld]');
+    if (schemaData) {
+      if (!jsonLdScript) {
+        jsonLdScript = document.createElement('script');
+        jsonLdScript.setAttribute('type', 'application/ld+json');
+        jsonLdScript.setAttribute('data-seo-jsonld', 'true');
+        document.head.appendChild(jsonLdScript);
+      }
+      jsonLdScript.textContent = JSON.stringify(schemaData);
+    } else if (jsonLdScript) {
+      jsonLdScript.remove();
     }
   }, [location]);
 

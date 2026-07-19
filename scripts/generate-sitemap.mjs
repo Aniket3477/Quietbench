@@ -17,7 +17,7 @@ function generateSitemap() {
   const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
 
   const urls = ROUTES.map(({ path: routePath, priority }) => {
-    const loc = routePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${routePath}`;
+    const loc = routePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${routePath}/`;
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,

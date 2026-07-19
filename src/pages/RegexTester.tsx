@@ -145,6 +145,10 @@ export function RegexTester() {
         <p className="text-muted-foreground mt-1">
           Test regular expressions with live highlighting and plain-English explanations.
         </p>
+        <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
+          <span className="font-semibold text-foreground">Guides:</span>
+          <Link to="/regex-tester/cheat-sheet" className="text-primary hover:underline font-medium">Regex Cheat Sheet</Link>
+        </div>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6">

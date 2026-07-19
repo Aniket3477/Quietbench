@@ -47,6 +47,10 @@ export function CronBuilder() {
         <p className="text-muted-foreground mt-1">
           Parse and build cron schedules. See the next 5 execution times instantly.
         </p>
+        <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
+          <span className="font-semibold text-foreground">Guides:</span>
+          <Link to="/cron-builder/syntax-explained" className="text-primary hover:underline font-medium">Cron Syntax Explained</Link>
+        </div>
       </div>
 
       <div className="bg-card border rounded-lg p-6 shadow-sm">
@@ -126,7 +130,7 @@ export function CronBuilder() {
       </div>
 
       <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
-        <HelpCircle size={16} className="text-primary" />
+        <HelpCircle size={16} className="text-primary shrink-0" />
         <span className="text-sm text-muted-foreground">
           Confused by asterisks and slashes? Read our guide on{' '}
           <Link to="/cron-builder/syntax-explained" className="text-primary hover:underline font-semibold">
