@@ -18,7 +18,7 @@ export function Layout() {
       '/regex-tester': 'Regex Tester - Quietbench',
       '/regex-tester/cheat-sheet': 'Regex Cheat Sheet: Common Patterns Explained',
       '/cron-builder': 'Cron Builder - Quietbench',
-      '/cron-builder/syntax-explained': 'Cron Syntax Explained: Every Field in Plain English',
+      '/cron-builder/syntax-explained': 'Cron Job Schedule Format Explained — 6-Field Crontab Syntax',
       '/contrast-checker': 'Contrast Checker - Quietbench',
       '/contrast-checker/aa-vs-aaa': 'WCAG AA vs AAA Color Contrast: What\'s the Difference?',
       '/api-tester': 'API Tester - Quietbench',
