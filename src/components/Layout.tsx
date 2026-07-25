@@ -40,7 +40,7 @@ export function Layout() {
       '/json-formatter/json-object-must-be-str': 'Fix Python\'s TypeError: the JSON object must be str, bytes or bytearray, not X. Covers dict, list, file object, and API response cases with code examples.',
       '/json-formatter/trailing-comma-not-allowed': 'JSON doesn\'t allow trailing commas, even though JavaScript does. See the exact error messages in Python, Node, and browsers, and how to fix it.',
       '/regex-tester/cheat-sheet': 'A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.',
-      '/cron-builder/syntax-explained': 'Understand cron syntax with simple explanations for every field. Includes special characters, common schedules, and examples. Build cron expressions with our free tool.',
+      '/cron-builder/syntax-explained': 'Learn the cron job schedule format, crontab syntax, and cron table structure. See 5-field and 6-field cron formats with concrete examples.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
       '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
       '/about': 'Quietbench is a collection of 5 free, privacy-first developer utilities—including formatting, regex, cron, accessibility, and API testing tools.',
