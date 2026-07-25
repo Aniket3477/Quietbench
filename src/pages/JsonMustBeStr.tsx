@@ -206,7 +206,7 @@ async def fetch():
       <div className="flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
         <span className="text-sm text-muted-foreground">
           Getting a syntax error instead of a TypeError? You may have a{' '}
-          <Link to="/json-formatter/trailing-comma-not-allowed" className="text-primary hover:underline font-semibold">
+          <Link to="/json-formatter/trailing-comma-not-allowed/" className="text-primary hover:underline font-semibold">
             trailing comma in your JSON
           </Link>
           .
@@ -225,7 +225,7 @@ async def fetch():
           </p>
         </div>
         <Link
-          to="/json-formatter"
+          to="/json-formatter/"
           className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-lg shadow transition-all duration-200 shrink-0 text-sm"
         >
           Open the free JSON Formatter

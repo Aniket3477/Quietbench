@@ -133,7 +133,7 @@ export function RegexCheatSheet() {
           </p>
         </div>
         <Link 
-          to="/regex-tester" 
+          to="/regex-tester/" 
           className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-lg shadow transition-all duration-200 shrink-0 text-sm"
         >
           Test your expressions instantly with our free Regex Tester

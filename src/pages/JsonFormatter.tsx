@@ -74,11 +74,11 @@ export function JsonFormatter() {
           </p>
           <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
             <span className="font-semibold text-foreground">Guides:</span>
-            <Link to="/json-formatter/common-errors" className="text-primary hover:underline font-medium">Common Syntax Errors</Link>
+            <Link to="/json-formatter/common-errors/" className="text-primary hover:underline font-medium">Common Syntax Errors</Link>
             <span>•</span>
-            <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-medium">Fix Python TypeError</Link>
+            <Link to="/json-formatter/json-object-must-be-str/" className="text-primary hover:underline font-medium">Fix Python TypeError</Link>
             <span>•</span>
-            <Link to="/json-formatter/trailing-comma-not-allowed" className="text-primary hover:underline font-medium">Trailing Commas Rule</Link>
+            <Link to="/json-formatter/trailing-comma-not-allowed/" className="text-primary hover:underline font-medium">Trailing Commas Rule</Link>
           </div>
         </div>
 
@@ -201,7 +201,7 @@ export function JsonFormatter() {
               <div>
                 <strong className="text-foreground">Trailing Commas:</strong>{' '}
                 JSON strictly prohibits commas after the last element in an object or array.{' '}
-                <Link to="/json-formatter/trailing-comma-not-allowed" className="text-primary hover:underline font-semibold">
+                <Link to="/json-formatter/trailing-comma-not-allowed/" className="text-primary hover:underline font-semibold">
                   See Trailing Comma in JSON: Why It's Invalid
                 </Link>
                 .
@@ -212,7 +212,7 @@ export function JsonFormatter() {
               <div>
                 <strong className="text-foreground">Python TypeError (str/bytes/bytearray):</strong>{' '}
                 Python's <code className="bg-muted px-1 rounded text-xs font-mono">json.loads()</code> requires a string or byte object, not dictionaries or lists.{' '}
-                <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-semibold">
+                <Link to="/json-formatter/json-object-must-be-str/" className="text-primary hover:underline font-semibold">
                   See The JSON object must be str, bytes or bytearray
                 </Link>
                 .
@@ -223,7 +223,7 @@ export function JsonFormatter() {
               <div>
                 <strong className="text-foreground">General Syntax Errors:</strong>{' '}
                 Common syntax mistakes include single quotes around keys/strings, unquoted keys, or mismatched brackets.{' '}
-                <Link to="/json-formatter/common-errors" className="text-primary hover:underline font-semibold">
+                <Link to="/json-formatter/common-errors/" className="text-primary hover:underline font-semibold">
                   Read Common JSON Syntax Errors and How to Fix Them
                 </Link>
                 .

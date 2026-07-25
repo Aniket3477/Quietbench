@@ -147,7 +147,7 @@ export function RegexTester() {
         </p>
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
-          <Link to="/regex-tester/cheat-sheet" className="text-primary hover:underline font-medium">Regex Cheat Sheet</Link>
+          <Link to="/regex-tester/cheat-sheet/" className="text-primary hover:underline font-medium">Regex Cheat Sheet</Link>
         </div>
       </div>
 
@@ -292,7 +292,7 @@ export function RegexTester() {
             </div>
             <div className="mt-4 pt-3 border-t">
               <Link 
-                to="/regex-tester/cheat-sheet" 
+                to="/regex-tester/cheat-sheet/" 
                 className="text-xs text-primary hover:underline font-semibold flex items-center gap-1.5"
               >
                 <HelpCircle size={14} />

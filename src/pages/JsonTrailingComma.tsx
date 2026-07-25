@@ -155,7 +155,7 @@ export function JsonTrailingComma() {
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             <strong>For existing JSON you need to debug:</strong> paste it into our{' '}
-            <Link to="/json-formatter" className="text-primary hover:underline font-semibold">JSON Formatter</Link>{' '}
+            <Link to="/json-formatter/" className="text-primary hover:underline font-semibold">JSON Formatter</Link>{' '}
             tool. The validator will point to the exact line and character position where parsing failed, so you can jump straight to the trailing comma and remove it.
           </p>
           <p className="text-muted-foreground leading-relaxed">
@@ -252,7 +252,7 @@ const body = JSON.stringify({
         <div className="flex-1 flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
           <span className="text-sm text-muted-foreground">
             See also:{' '}
-            <Link to="/json-formatter/common-errors" className="text-primary hover:underline font-semibold">
+            <Link to="/json-formatter/common-errors/" className="text-primary hover:underline font-semibold">
               Common JSON Syntax Errors
             </Link>
             {' '}for other frequent mistakes like single quotes and unquoted keys.
@@ -261,7 +261,7 @@ const body = JSON.stringify({
         <div className="flex-1 flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
           <span className="text-sm text-muted-foreground">
             Getting a Python TypeError?{' '}
-            <Link to="/json-formatter/json-object-must-be-str" className="text-primary hover:underline font-semibold">
+            <Link to="/json-formatter/json-object-must-be-str/" className="text-primary hover:underline font-semibold">
               Fix "must be str, bytes or bytearray"
             </Link>
           </span>
@@ -280,7 +280,7 @@ const body = JSON.stringify({
           </p>
         </div>
         <Link
-          to="/json-formatter"
+          to="/json-formatter/"
           className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-lg shadow transition-all duration-200 shrink-0 text-sm"
         >
           Open the free JSON Formatter

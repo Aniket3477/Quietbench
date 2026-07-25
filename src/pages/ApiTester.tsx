@@ -138,7 +138,7 @@ export function ApiTester() {
         </p>
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
-          <Link to="/api-tester/what-is-cors" className="text-primary hover:underline font-medium">Understanding CORS & "Access-Control-Allow-Origin" Errors</Link>
+          <Link to="/api-tester/what-is-cors/" className="text-primary hover:underline font-medium">Understanding CORS & "Access-Control-Allow-Origin" Errors</Link>
         </div>
       </div>
 
@@ -330,7 +330,7 @@ export function ApiTester() {
         <HelpCircle size={16} className="text-primary shrink-0" />
         <span className="text-sm text-muted-foreground">
           Getting blocked by origin restrictions? Read our guide on{' '}
-          <Link to="/api-tester/what-is-cors" className="text-primary hover:underline font-semibold">
+          <Link to="/api-tester/what-is-cors/" className="text-primary hover:underline font-semibold">
             What is CORS and Why Does It Block My API Requests?
           </Link>
           .

@@ -6,31 +6,31 @@ const tools = [
     title: 'JSON Formatter',
     description: 'Format, validate, and minify JSON data instantly. Supports tree view for nested objects.',
     icon: Braces,
-    path: '/json-formatter'
+    path: '/json-formatter/'
   },
   {
     title: 'Regex Tester',
     description: 'Test regular expressions with live highlighting and plain-English explanations.',
     icon: Regex,
-    path: '/regex-tester'
+    path: '/regex-tester/'
   },
   {
     title: 'Cron Builder',
     description: 'Visually build or parse cron schedule expressions. See the next 5 execution times.',
     icon: Clock,
-    path: '/cron-builder'
+    path: '/cron-builder/'
   },
   {
     title: 'Contrast Checker',
     description: 'Check WCAG color contrast ratios with live previews and alternative color suggestions.',
     icon: Contrast,
-    path: '/contrast-checker'
+    path: '/contrast-checker/'
   },
   {
     title: 'API Tester',
     description: 'Send HTTP requests directly from your browser to test endpoints and inspect responses.',
     icon: Globe,
-    path: '/api-tester'
+    path: '/api-tester/'
   }
 ];
 

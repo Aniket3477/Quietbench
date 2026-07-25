@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const tools = [
-  { name: 'JSON Formatter', path: '/json-formatter' },
-  { name: 'Regex Tester', path: '/regex-tester' },
-  { name: 'Cron Builder', path: '/cron-builder' },
-  { name: 'Contrast Checker', path: '/contrast-checker' },
-  { name: 'API Tester', path: '/api-tester' },
+  { name: 'JSON Formatter', path: '/json-formatter/' },
+  { name: 'Regex Tester', path: '/regex-tester/' },
+  { name: 'Cron Builder', path: '/cron-builder/' },
+  { name: 'Contrast Checker', path: '/contrast-checker/' },
+  { name: 'API Tester', path: '/api-tester/' },
 ];
 
 export function TopBar({ setMobileOpen }: { setMobileOpen: (open: boolean) => void }) {

@@ -12,11 +12,11 @@ import {
 import { useState } from 'react';
 
 const tools = [
-  { name: 'JSON Formatter', path: '/json-formatter', icon: Braces },
-  { name: 'Regex Tester', path: '/regex-tester', icon: Regex },
-  { name: 'Cron Builder', path: '/cron-builder', icon: Clock },
-  { name: 'Contrast Checker', path: '/contrast-checker', icon: Contrast },
-  { name: 'API Tester', path: '/api-tester', icon: Globe },
+  { name: 'JSON Formatter', path: '/json-formatter/', icon: Braces },
+  { name: 'Regex Tester', path: '/regex-tester/', icon: Regex },
+  { name: 'Cron Builder', path: '/cron-builder/', icon: Clock },
+  { name: 'Contrast Checker', path: '/contrast-checker/', icon: Contrast },
+  { name: 'API Tester', path: '/api-tester/', icon: Globe },
 ];
 
 export function Sidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean, setMobileOpen: (open: boolean) => void }) {

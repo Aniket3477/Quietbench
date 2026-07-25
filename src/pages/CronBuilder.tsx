@@ -49,7 +49,7 @@ export function CronBuilder() {
         </p>
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
-          <Link to="/cron-builder/syntax-explained" className="text-primary hover:underline font-medium">Cron Syntax Explained</Link>
+          <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium">Cron Syntax Explained</Link>
         </div>
       </div>
 
@@ -133,7 +133,7 @@ export function CronBuilder() {
         <HelpCircle size={16} className="text-primary shrink-0" />
         <span className="text-sm text-muted-foreground">
           Confused by asterisks and slashes? Read our guide on{' '}
-          <Link to="/cron-builder/syntax-explained" className="text-primary hover:underline font-semibold">
+          <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-semibold">
             Cron Syntax Explained: Every Field in Plain English
           </Link>
           .

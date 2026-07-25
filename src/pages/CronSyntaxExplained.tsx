@@ -378,7 +378,7 @@ export function CronSyntaxExplained() {
           </p>
         </div>
         <Link 
-          to="/cron-builder" 
+          to="/cron-builder/" 
           className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-lg shadow transition-all duration-200 shrink-0 text-sm"
         >
           Use our free Cron Builder to construct schedules visually

@@ -146,7 +146,7 @@ export function ContrastAaVsAaa() {
           </p>
         </div>
         <Link 
-          to="/contrast-checker" 
+          to="/contrast-checker/" 
           className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-lg shadow transition-all duration-200 shrink-0 text-sm"
         >
           Check your colors instantly with our free Contrast Checker

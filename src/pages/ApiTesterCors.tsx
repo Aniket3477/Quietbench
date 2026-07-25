@@ -131,7 +131,7 @@ export function ApiTesterCors() {
           </p>
         </div>
         <Link 
-          to="/api-tester" 
+          to="/api-tester/" 
           className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-lg shadow transition-all duration-200 shrink-0 text-sm"
         >
           Send requests instantly with our free API Tester

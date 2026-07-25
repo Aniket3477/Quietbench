@@ -123,7 +123,7 @@ export function ContrastChecker() {
         </p>
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
-          <Link to="/contrast-checker/aa-vs-aaa" className="text-primary hover:underline font-medium">WCAG AA vs AAA Color Contrast Difference</Link>
+          <Link to="/contrast-checker/aa-vs-aaa/" className="text-primary hover:underline font-medium">WCAG AA vs AAA Color Contrast Difference</Link>
         </div>
       </div>
 
@@ -240,7 +240,7 @@ export function ContrastChecker() {
         <HelpCircle size={16} className="text-primary shrink-0" />
         <span className="text-sm text-muted-foreground">
           Confused about compliance levels? Read our guide on{' '}
-          <Link to="/contrast-checker/aa-vs-aaa" className="text-primary hover:underline font-semibold">
+          <Link to="/contrast-checker/aa-vs-aaa/" className="text-primary hover:underline font-semibold">
             WCAG AA vs AAA: What's the Difference?
           </Link>
           .
