@@ -20,6 +20,7 @@ export function Layout() {
       '/regex-tester/invalid-regular-expression': '"Invalid Regular Expression": Common Causes and How to Fix Each One',
       '/cron-builder': 'Cron Builder - Quietbench',
       '/cron-builder/syntax-explained': 'Cron Job Schedule Format Explained — 6-Field Crontab Syntax',
+      '/cron-builder/every-5-minutes': 'Cron Expression for Every 5 Minutes (and Every N Minutes)',
       '/contrast-checker': 'Contrast Checker - Quietbench',
       '/contrast-checker/aa-vs-aaa': 'WCAG AA vs AAA Color Contrast: What\'s the Difference?',
       '/api-tester': 'API Tester - Quietbench',
@@ -43,6 +44,7 @@ export function Layout() {
       '/regex-tester/cheat-sheet': 'A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.',
       '/regex-tester/invalid-regular-expression': 'Fix "SyntaxError: Invalid regular expression" and similar errors in JavaScript, Python, Java, and .NET. Covers unescaped characters, unbalanced groups, and bad quantifiers.',
       '/cron-builder/syntax-explained': 'Learn the cron job schedule format, crontab syntax, and cron table structure. See 5-field and 6-field cron formats with concrete examples.',
+      '/cron-builder/every-5-minutes': 'The cron expression for every 5 minutes is */5 * * * *. Covers the step-value syntax, common intervals, and mistakes to avoid when scheduling cron jobs.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
       '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
       '/about': 'Quietbench is a collection of 5 free, privacy-first developer utilities—including formatting, regex, cron, accessibility, and API testing tools.',
@@ -162,6 +164,7 @@ export function Layout() {
       '/regex-tester/cheat-sheet',
       '/regex-tester/invalid-regular-expression',
       '/cron-builder/syntax-explained',
+      '/cron-builder/every-5-minutes',
       '/contrast-checker/aa-vs-aaa',
       '/api-tester/what-is-cors'
     ].includes(pathname)) {

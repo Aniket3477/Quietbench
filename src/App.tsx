@@ -15,6 +15,7 @@ import { RegexCheatSheet } from './pages/RegexCheatSheet';
 import { RegexInvalidExpression } from './pages/RegexInvalidExpression';
 import { CronBuilder } from './pages/CronBuilder';
 import { CronSyntaxExplained } from './pages/CronSyntaxExplained';
+import { CronEveryFiveMinutes } from './pages/CronEveryFiveMinutes';
 import { ContrastChecker } from './pages/ContrastChecker';
 import { ContrastAaVsAaa } from './pages/ContrastAaVsAaa';
 import { ApiTester } from './pages/ApiTester';
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="regex-tester/invalid-regular-expression" element={<RegexInvalidExpression />} />
           <Route path="cron-builder" element={<CronBuilder />} />
           <Route path="cron-builder/syntax-explained" element={<CronSyntaxExplained />} />
+          <Route path="cron-builder/every-5-minutes" element={<CronEveryFiveMinutes />} />
           <Route path="contrast-checker" element={<ContrastChecker />} />
           <Route path="contrast-checker/aa-vs-aaa" element={<ContrastAaVsAaa />} />
           <Route path="api-tester" element={<ApiTester />} />

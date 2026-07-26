@@ -31,6 +31,7 @@ export const ROUTES = [
   { path: '/regex-tester/invalid-regular-expression', priority: 0.7 },
   { path: '/cron-builder',                            priority: 0.8 },
   { path: '/cron-builder/syntax-explained',           priority: 0.7 },
+  { path: '/cron-builder/every-5-minutes',            priority: 0.7 },
   { path: '/contrast-checker',                        priority: 0.8 },
   { path: '/contrast-checker/aa-vs-aaa',              priority: 0.7 },
   { path: '/api-tester',                              priority: 0.8 },

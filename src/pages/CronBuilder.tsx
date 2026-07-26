@@ -50,6 +50,8 @@ export function CronBuilder() {
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
           <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium">Cron Syntax Explained</Link>
+          <span>•</span>
+          <Link to="/cron-builder/every-5-minutes/" className="text-primary hover:underline font-medium">Every 5 Minutes Cron</Link>
         </div>
       </div>
 
