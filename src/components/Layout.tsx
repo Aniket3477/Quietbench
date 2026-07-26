@@ -17,6 +17,7 @@ export function Layout() {
       '/json-formatter/trailing-comma-not-allowed': 'Trailing Comma in JSON: Why It\'s Invalid (RFC 8259)',
       '/regex-tester': 'Regex Tester - Quietbench',
       '/regex-tester/cheat-sheet': 'Regex Cheat Sheet: Common Patterns Explained',
+      '/regex-tester/invalid-regular-expression': '"Invalid Regular Expression": Common Causes and How to Fix Each One',
       '/cron-builder': 'Cron Builder - Quietbench',
       '/cron-builder/syntax-explained': 'Cron Job Schedule Format Explained — 6-Field Crontab Syntax',
       '/contrast-checker': 'Contrast Checker - Quietbench',
@@ -40,6 +41,7 @@ export function Layout() {
       '/json-formatter/json-object-must-be-str': 'Fix Python\'s TypeError: the JSON object must be str, bytes or bytearray, not X. Covers dict, list, file object, and API response cases with code examples.',
       '/json-formatter/trailing-comma-not-allowed': 'JSON doesn\'t allow trailing commas, even though JavaScript does. See the exact error messages in Python, Node, and browsers, and how to fix it.',
       '/regex-tester/cheat-sheet': 'A practical regex cheat sheet with patterns for email, URL, phone number, IP address, and hex colors. Test them instantly with our free Regex Tester.',
+      '/regex-tester/invalid-regular-expression': 'Fix "SyntaxError: Invalid regular expression" and similar errors in JavaScript, Python, Java, and .NET. Covers unescaped characters, unbalanced groups, and bad quantifiers.',
       '/cron-builder/syntax-explained': 'Learn the cron job schedule format, crontab syntax, and cron table structure. See 5-field and 6-field cron formats with concrete examples.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
       '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
@@ -158,6 +160,7 @@ export function Layout() {
       '/json-formatter/json-object-must-be-str',
       '/json-formatter/trailing-comma-not-allowed',
       '/regex-tester/cheat-sheet',
+      '/regex-tester/invalid-regular-expression',
       '/cron-builder/syntax-explained',
       '/contrast-checker/aa-vs-aaa',
       '/api-tester/what-is-cors'

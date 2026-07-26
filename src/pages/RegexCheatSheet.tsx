@@ -122,6 +122,19 @@ export function RegexCheatSheet() {
       </div>
 
       {/* CTA Section */}
+      {/* Cross-link to related regex page */}
+      <div className="flex flex-col sm:flex-row items-stretch gap-2">
+        <div className="flex-1 flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
+          <span className="text-sm text-muted-foreground">
+            Getting a syntax error instead?{' '}
+            <Link to="/regex-tester/invalid-regular-expression/" className="text-primary hover:underline font-semibold">
+              Fix "Invalid Regular Expression"
+            </Link>
+          </span>
+        </div>
+      </div>
+
+      {/* CTA Section */}
       <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-center flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="text-left">
           <h3 className="text-lg font-bold font-sans flex items-center gap-2 text-foreground">

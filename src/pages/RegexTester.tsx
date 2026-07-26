@@ -148,6 +148,8 @@ export function RegexTester() {
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
           <Link to="/regex-tester/cheat-sheet/" className="text-primary hover:underline font-medium">Regex Cheat Sheet</Link>
+          <span>•</span>
+          <Link to="/regex-tester/invalid-regular-expression/" className="text-primary hover:underline font-medium">Fix "Invalid Regular Expression"</Link>
         </div>
       </div>
 

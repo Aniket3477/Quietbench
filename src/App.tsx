@@ -12,6 +12,7 @@ import { JsonMustBeStr } from './pages/JsonMustBeStr';
 import { JsonTrailingComma } from './pages/JsonTrailingComma';
 import { RegexTester } from './pages/RegexTester';
 import { RegexCheatSheet } from './pages/RegexCheatSheet';
+import { RegexInvalidExpression } from './pages/RegexInvalidExpression';
 import { CronBuilder } from './pages/CronBuilder';
 import { CronSyntaxExplained } from './pages/CronSyntaxExplained';
 import { ContrastChecker } from './pages/ContrastChecker';
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="json-formatter/trailing-comma-not-allowed" element={<JsonTrailingComma />} />
           <Route path="regex-tester" element={<RegexTester />} />
           <Route path="regex-tester/cheat-sheet" element={<RegexCheatSheet />} />
+          <Route path="regex-tester/invalid-regular-expression" element={<RegexInvalidExpression />} />
           <Route path="cron-builder" element={<CronBuilder />} />
           <Route path="cron-builder/syntax-explained" element={<CronSyntaxExplained />} />
           <Route path="contrast-checker" element={<ContrastChecker />} />

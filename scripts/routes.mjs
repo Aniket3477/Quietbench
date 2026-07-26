@@ -28,6 +28,7 @@ export const ROUTES = [
   { path: '/json-formatter/trailing-comma-not-allowed', priority: 0.7 },
   { path: '/regex-tester',                            priority: 0.8 },
   { path: '/regex-tester/cheat-sheet',                priority: 0.7 },
+  { path: '/regex-tester/invalid-regular-expression', priority: 0.7 },
   { path: '/cron-builder',                            priority: 0.8 },
   { path: '/cron-builder/syntax-explained',           priority: 0.7 },
   { path: '/contrast-checker',                        priority: 0.8 },
