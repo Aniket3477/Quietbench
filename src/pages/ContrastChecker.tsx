@@ -124,6 +124,10 @@ export function ContrastChecker() {
         <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
           <span className="font-semibold text-foreground">Guides:</span>
           <Link to="/contrast-checker/aa-vs-aaa/" className="text-primary hover:underline font-medium">WCAG AA vs AAA Color Contrast Difference</Link>
+          <span>•</span>
+          <Link to="/contrast-checker/wcag-contrast-ratio-formula/" className="text-primary hover:underline font-medium">Contrast Ratio Formula Explained</Link>
+          <span>•</span>
+          <Link to="/contrast-checker/failed-contrast-fix/" className="text-primary hover:underline font-medium">How to Fix Failed Contrast</Link>
         </div>
       </div>
 

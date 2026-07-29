@@ -34,6 +34,8 @@ export const ROUTES = [
   { path: '/cron-builder/every-5-minutes',            priority: 0.7 },
   { path: '/contrast-checker',                        priority: 0.8 },
   { path: '/contrast-checker/aa-vs-aaa',              priority: 0.7 },
+  { path: '/contrast-checker/wcag-contrast-ratio-formula', priority: 0.7 },
+  { path: '/contrast-checker/failed-contrast-fix',    priority: 0.7 },
   { path: '/api-tester',                              priority: 0.8 },
   { path: '/api-tester/what-is-cors',                 priority: 0.7 },
   { path: '/about',                                   priority: 0.5 },

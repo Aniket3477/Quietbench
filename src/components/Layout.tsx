@@ -23,6 +23,8 @@ export function Layout() {
       '/cron-builder/every-5-minutes': 'Cron Expression for Every 5 Minutes (and Every N Minutes)',
       '/contrast-checker': 'Contrast Checker - Quietbench',
       '/contrast-checker/aa-vs-aaa': 'WCAG AA vs AAA Color Contrast: What\'s the Difference?',
+      '/contrast-checker/wcag-contrast-ratio-formula': 'The WCAG Contrast Ratio Formula, Explained Step by Step',
+      '/contrast-checker/failed-contrast-fix': 'Failed a Contrast Check? Here\'s How to Fix It',
       '/api-tester': 'API Tester - Quietbench',
       '/api-tester/what-is-cors': '"No \'Access-Control-Allow-Origin\' header is present" — what it means and how to fix it',
       '/about': 'About - Quietbench',
@@ -46,6 +48,8 @@ export function Layout() {
       '/cron-builder/syntax-explained': 'Learn the cron job schedule format, crontab syntax, and cron table structure. See 5-field and 6-field cron formats with concrete examples.',
       '/cron-builder/every-5-minutes': 'The cron expression for every 5 minutes is */5 * * * *. Covers the step-value syntax, common intervals, and mistakes to avoid when scheduling cron jobs.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
+      '/contrast-checker/wcag-contrast-ratio-formula': 'How is WCAG contrast ratio calculated? A step-by-step breakdown of the relative luminance formula, with a worked example and the AA/AAA thresholds.',
+      '/contrast-checker/failed-contrast-fix': 'How to fix a failed WCAG contrast check: darken or lighten colors, qualify for the large-text threshold, add backgrounds, and verify with our free checker.',
       '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
       '/about': 'Quietbench is a collection of 5 free, privacy-first developer utilities—including formatting, regex, cron, accessibility, and API testing tools.',
       '/contact': 'Get in touch with the Quietbench team. We welcome your feedback, bug reports, and suggestions for improving our client-side developer tools.',
@@ -166,6 +170,8 @@ export function Layout() {
       '/cron-builder/syntax-explained',
       '/cron-builder/every-5-minutes',
       '/contrast-checker/aa-vs-aaa',
+      '/contrast-checker/wcag-contrast-ratio-formula',
+      '/contrast-checker/failed-contrast-fix',
       '/api-tester/what-is-cors'
     ].includes(pathname)) {
       let parentPath = '';

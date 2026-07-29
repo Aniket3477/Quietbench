@@ -18,6 +18,8 @@ import { CronSyntaxExplained } from './pages/CronSyntaxExplained';
 import { CronEveryFiveMinutes } from './pages/CronEveryFiveMinutes';
 import { ContrastChecker } from './pages/ContrastChecker';
 import { ContrastAaVsAaa } from './pages/ContrastAaVsAaa';
+import { ContrastRatioFormula } from './pages/ContrastRatioFormula';
+import { ContrastFailedFix } from './pages/ContrastFailedFix';
 import { ApiTester } from './pages/ApiTester';
 import { ApiTesterCors } from './pages/ApiTesterCors';
 import { About } from './pages/About';
@@ -42,6 +44,8 @@ export default function App() {
           <Route path="cron-builder/every-5-minutes" element={<CronEveryFiveMinutes />} />
           <Route path="contrast-checker" element={<ContrastChecker />} />
           <Route path="contrast-checker/aa-vs-aaa" element={<ContrastAaVsAaa />} />
+          <Route path="contrast-checker/wcag-contrast-ratio-formula" element={<ContrastRatioFormula />} />
+          <Route path="contrast-checker/failed-contrast-fix" element={<ContrastFailedFix />} />
           <Route path="api-tester" element={<ApiTester />} />
           <Route path="api-tester/what-is-cors" element={<ApiTesterCors />} />
           <Route path="about" element={<About />} />
