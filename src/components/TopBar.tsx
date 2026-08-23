@@ -9,6 +9,7 @@ const tools = [
   { name: 'Cron Builder', path: '/cron-builder/' },
   { name: 'Contrast Checker', path: '/contrast-checker/' },
   { name: 'API Tester', path: '/api-tester/' },
+  { name: '.env to YAML', path: '/env-to-yaml/' },
 ];
 
 export function TopBar({ setMobileOpen }: { setMobileOpen: (open: boolean) => void }) {

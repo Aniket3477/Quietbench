@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, HelpCircle } from 'lucide-react';
+import { Clock, HelpCircle, FileCode } from 'lucide-react';
 import { getNextExecutions, describeCronExpression } from '../lib/cronUtils';
 
 const PRESETS = [
@@ -139,6 +139,17 @@ export function CronBuilder() {
             Cron Syntax Explained: Every Field in Plain English
           </Link>
           .
+        </span>
+      </div>
+
+      <div className="flex-none flex items-center justify-center gap-2 bg-card border rounded-lg py-3 px-4 text-xs text-muted-foreground">
+        <FileCode size={16} className="text-primary shrink-0" />
+        <span>
+          Deploying scheduled jobs with containers? Use our{' '}
+          <Link to="/env-to-yaml/" className="text-primary hover:underline font-semibold">
+            .env to Docker Compose &amp; Kubernetes YAML Converter
+          </Link>{' '}
+          to structure your environment variables and secrets.
         </span>
       </div>
     </div>

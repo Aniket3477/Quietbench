@@ -6,6 +6,7 @@ import {
   Clock, 
   Contrast, 
   Globe,
+  FileCode,
   Menu,
   X
 } from 'lucide-react';
@@ -17,6 +18,7 @@ const tools = [
   { name: 'Cron Builder', path: '/cron-builder/', icon: Clock },
   { name: 'Contrast Checker', path: '/contrast-checker/', icon: Contrast },
   { name: 'API Tester', path: '/api-tester/', icon: Globe },
+  { name: '.env to YAML', path: '/env-to-yaml/', icon: FileCode },
 ];
 
 export function Sidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean, setMobileOpen: (open: boolean) => void }) {

@@ -22,6 +22,7 @@ import { ContrastRatioFormula } from './pages/ContrastRatioFormula';
 import { ContrastFailedFix } from './pages/ContrastFailedFix';
 import { ApiTester } from './pages/ApiTester';
 import { ApiTesterCors } from './pages/ApiTesterCors';
+import { EnvToYaml } from './pages/EnvToYaml';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="contrast-checker/failed-contrast-fix" element={<ContrastFailedFix />} />
           <Route path="api-tester" element={<ApiTester />} />
           <Route path="api-tester/what-is-cors" element={<ApiTesterCors />} />
+          <Route path="env-to-yaml" element={<EnvToYaml />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />

@@ -27,6 +27,7 @@ export function Layout() {
       '/contrast-checker/failed-contrast-fix': 'Failed a Contrast Check? Here\'s How to Fix It',
       '/api-tester': 'API Tester - Quietbench',
       '/api-tester/what-is-cors': '"No \'Access-Control-Allow-Origin\' header is present" — what it means and how to fix it',
+      '/env-to-yaml': '.env to Docker Compose & Kubernetes YAML Converter | Quietbench',
       '/about': 'About - Quietbench',
       '/contact': 'Contact - Quietbench',
       '/privacy-policy': 'Privacy Policy — Quietbench',
@@ -40,6 +41,7 @@ export function Layout() {
       '/cron-builder': 'Build and parse cron schedule expressions visually. See the next 5 execution times instantly. Free browser-based cron tool, no signup required.',
       '/contrast-checker': 'Check WCAG color contrast ratios with live previews and AA/AAA compliance results. Get auto-suggested passing colors. Free browser-based accessibility tool.',
       '/api-tester': 'Send HTTP requests (GET, POST, PUT, DELETE) directly from your browser. Inspect response headers, status codes, and JSON bodies. Free, no signup required.',
+      '/env-to-yaml': 'Convert .env to Docker Compose environment blocks, Kubernetes ConfigMaps, and base64-encoded Secrets with automatic secret detection. Free client-side tool.',
       '/json-formatter/common-errors': 'Learn the most common JSON syntax errors with examples and fixes. Validate your JSON instantly with our free tool.',
       '/json-formatter/json-object-must-be-str': 'Fix Python\'s TypeError: the JSON object must be str, bytes or bytearray, not X. Covers dict, list, file object, and API response cases with code examples.',
       '/json-formatter/trailing-comma-not-allowed': 'JSON doesn\'t allow trailing commas, even though JavaScript does. See the exact error messages in Python, Node, and browsers, and how to fix it.',
@@ -138,14 +140,16 @@ export function Layout() {
       '/regex-tester',
       '/cron-builder',
       '/contrast-checker',
-      '/api-tester'
+      '/api-tester',
+      '/env-to-yaml'
     ].includes(pathname)) {
       const toolNameMap: Record<string, string> = {
         '/json-formatter': 'JSON Formatter',
         '/regex-tester': 'Regex Tester',
         '/cron-builder': 'Cron Builder',
         '/contrast-checker': 'Contrast Checker',
-        '/api-tester': 'API Tester'
+        '/api-tester': 'API Tester',
+        '/env-to-yaml': '.env to Docker Compose & Kubernetes YAML Converter'
       };
       schemaData = {
         "@context": "https://schema.org",

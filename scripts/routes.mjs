@@ -38,6 +38,7 @@ export const ROUTES = [
   { path: '/contrast-checker/failed-contrast-fix',    priority: 0.7 },
   { path: '/api-tester',                              priority: 0.8 },
   { path: '/api-tester/what-is-cors',                 priority: 0.7 },
+  { path: '/env-to-yaml',                             priority: 0.8 },
   { path: '/about',                                   priority: 0.5 },
   { path: '/contact',                                 priority: 0.5 },
   { path: '/privacy-policy',                          priority: 0.5 },

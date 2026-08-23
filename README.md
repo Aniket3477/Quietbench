@@ -1,6 +1,6 @@
 # Quietbench
 
-Free, no-signup developer utilities — JSON formatting, regex testing, cron scheduling, contrast checking, and API testing, all in one place.
+Free, no-signup developer utilities — JSON formatting, regex testing, cron scheduling, contrast checking, API testing, and .env to YAML conversion, all in one place.
 
 **Live site:** [quietbench.dev](https://quietbench.dev)
 
@@ -15,6 +15,7 @@ Most bookmarked dev-tool sites get slower and more ad-heavy over time, or start 
 - **Cron Builder** — build cron expressions visually and preview the next 5 run times
 - **Contrast Checker** — check color pairs against WCAG AA/AAA thresholds with suggested fixes
 - **API Tester** — send HTTP requests directly from the browser, with headers, body, and request history
+- **.env to YAML** — convert .env files to Docker Compose and Kubernetes YAML (ConfigMaps & Secrets) with automatic secret detection
 
 Everything runs client-side. No accounts, no server-side data storage.
 

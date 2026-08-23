@@ -1,5 +1,5 @@
 import { ToolCard } from '../components/ToolCard';
-import { Braces, Regex, Clock, Contrast, Globe } from 'lucide-react';
+import { Braces, Regex, Clock, Contrast, Globe, FileCode } from 'lucide-react';
 
 const tools = [
   {
@@ -31,6 +31,12 @@ const tools = [
     description: 'Send HTTP requests directly from your browser to test endpoints and inspect responses.',
     icon: Globe,
     path: '/api-tester/'
+  },
+  {
+    title: '.env to YAML',
+    description: 'Convert .env files to Docker Compose and Kubernetes YAML with automatic Secret detection.',
+    icon: FileCode,
+    path: '/env-to-yaml/'
   }
 ];
 
