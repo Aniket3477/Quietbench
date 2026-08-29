@@ -26,7 +26,19 @@ export const SENSITIVE_KEYWORDS = [
   'API_KEY',
   'ACCESS_KEY',
   'CERT',
+  'URI',
+  'DSN',
+  'CONNECTION_STRING',
+  'CONNSTR',
+  'DATABASE_URL',
 ];
+
+/**
+ * Regex pattern to detect connection strings with embedded credentials,
+ * e.g. postgres://user:password@host/db, mysql://user:pass@host, mongodb://..., redis://...
+ */
+export const CONNECTION_STRING_PATTERN =
+  /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^:/\s]+:[^@/\s]+@/;
 
 /**
  * Check if a key name matches common sensitive patterns (case-insensitive keyword match).
@@ -34,6 +46,13 @@ export const SENSITIVE_KEYWORDS = [
 export function isSensitiveKey(key: string): boolean {
   const upper = key.toUpperCase();
   return SENSITIVE_KEYWORDS.some((kw) => upper.includes(kw));
+}
+
+/**
+ * Check if a value contains sensitive patterns such as embedded user:password credentials in a connection string.
+ */
+export function isSensitiveValue(value: string): boolean {
+  return CONNECTION_STRING_PATTERN.test(value.trim());
 }
 
 /**
@@ -86,7 +105,7 @@ export function parseEnvFile(text: string): EnvEntry[] {
     entries.push({
       key,
       value,
-      isSensitive: isSensitiveKey(key),
+      isSensitive: isSensitiveKey(key) || isSensitiveValue(value),
     });
   }
 

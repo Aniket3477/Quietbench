@@ -34,7 +34,7 @@ const tools = [
   },
   {
     title: '.env to YAML',
-    description: 'Convert .env files to Docker Compose and Kubernetes YAML with automatic Secret detection.',
+    description: 'Convert .env files to Docker Compose environment blocks and Kubernetes ConfigMaps/Secrets, with automatic sensitive-key detection.',
     icon: FileCode,
     path: '/env-to-yaml/'
   }

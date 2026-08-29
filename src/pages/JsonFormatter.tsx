@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, FileJson, HelpCircle, AlertTriangle } from 'lucide-react';
+import { Download, FileJson, HelpCircle, AlertTriangle, FileCode } from 'lucide-react';
 import { CopyButton } from '../components/CopyButton';
 import { JsonTreeView } from '../components/JsonTreeView';
 
@@ -271,6 +271,17 @@ export function JsonFormatter() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4 max-w-5xl w-full mx-auto">
+        <FileCode size={16} className="text-primary shrink-0" />
+        <span className="text-sm text-muted-foreground">
+          Working with config files? Convert your .env file into Docker Compose environment blocks and Kubernetes ConfigMaps/Secrets with our{' '}
+          <Link to="/env-to-yaml/" className="text-primary hover:underline font-semibold">
+            .env to YAML Converter
+          </Link>
+          .
+        </span>
       </div>
 
       {/* FAQ Schema */}

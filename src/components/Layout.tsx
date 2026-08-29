@@ -283,9 +283,9 @@ export function Layout() {
           <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} Quietbench. Runs entirely in your browser.</p>
             <div className="flex gap-4">
-              <Link to="/about" className="hover:text-primary transition-colors">About</Link>
-              <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
-              <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <Link to="/about/" className="hover:text-primary transition-colors">About</Link>
+              <Link to="/contact/" className="hover:text-primary transition-colors">Contact</Link>
+              <Link to="/privacy-policy/" className="hover:text-primary transition-colors">Privacy Policy</Link>
             </div>
           </div>
         </footer>

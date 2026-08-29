@@ -1,6 +1,18 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { FileCode, Lock, ShieldAlert, ShieldCheck, HelpCircle, KeyRound, Server, Layers } from 'lucide-react';
+import {
+  FileCode,
+  Lock,
+  ShieldAlert,
+  ShieldCheck,
+  HelpCircle,
+  KeyRound,
+  Server,
+  Layers,
+  Rocket,
+  GitBranch,
+  Box,
+  ListOrdered,
+} from 'lucide-react';
 import { CopyButton } from '../components/CopyButton';
 import {
   parseEnvFile,
@@ -17,7 +29,7 @@ PORT=8080
 DEBUG=false
 
 # Database Configuration
-DATABASE_URL="postgres://app_user:s3cure_P@ssw0rd!@db.internal:5432/production_db?sslmode=require"
+DATABASE_URL="postgres://app_user:s3curePassword123@db.internal:5432/production_db?sslmode=require"
 DB_POOL_SIZE=20
 
 # Authentication & Security Secrets
@@ -80,17 +92,8 @@ export function EnvToYaml() {
           </h1>
         </div>
         <p className="text-muted-foreground mt-1">
-          Convert .env files into Docker Compose environment blocks, Kubernetes ConfigMaps, and base64-encoded Secrets with automatic sensitive key detection.
+          Convert .env files into Docker Compose environment blocks, Kubernetes ConfigMaps, and base64-encoded Secrets with automatic sensitive key detection. Whether you need to pass .env variables to Docker Compose or convert an env file to a Kubernetes ConfigMap, this tool handles both in seconds.
         </p>
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">Guides:</span>
-          <Link
-            to="/env-to-yaml/kubernetes-secrets-vs-configmaps/"
-            className="text-primary hover:underline font-medium"
-          >
-            Kubernetes Secrets vs ConfigMaps: When to Use Which
-          </Link>
-        </div>
       </div>
 
       {/* Privacy Notice */}
@@ -349,23 +352,133 @@ export function EnvToYaml() {
         </div>
       </div>
 
-      {/* Guide Link CTA */}
-      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4">
-        <HelpCircle size={16} className="text-primary shrink-0" />
-        <span className="text-sm text-muted-foreground">
-          Unsure how to mount secrets into your pods? Read our guide on{' '}
-          <Link
-            to="/env-to-yaml/kubernetes-secrets-vs-configmaps/"
-            className="text-primary hover:underline font-semibold"
-          >
-            Kubernetes Secrets vs ConfigMaps: Best Practices for Environment Variables
-          </Link>
-          .
-        </span>
+      {/* Section 1: How to Use This Tool */}
+      <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+        <div>
+          <p className="text-xs text-muted-foreground mb-1">
+            Need to quickly convert .env to YAML? Follow these five steps:
+          </p>
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <ListOrdered size={18} className="text-primary shrink-0" />
+            How to Use This Tool
+          </h2>
+        </div>
+        <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <li className="flex flex-col gap-2 p-4 rounded-lg bg-muted/30 border">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">
+              1
+            </span>
+            <strong className="text-sm font-semibold text-foreground">Paste .env Content</strong>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Paste your .env file into the input box on the left, or use the sample provided.
+            </p>
+          </li>
+          <li className="flex flex-col gap-2 p-4 rounded-lg bg-muted/30 border">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">
+              2
+            </span>
+            <strong className="text-sm font-semibold text-foreground">Review Detection</strong>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Review the auto-detected keys — the tool automatically flags likely-sensitive values (passwords, tokens, connection strings) based on both key names and value patterns.
+            </p>
+          </li>
+          <li className="flex flex-col gap-2 p-4 rounded-lg bg-muted/30 border">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">
+              3
+            </span>
+            <strong className="text-sm font-semibold text-foreground">Adjust Classification</strong>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Adjust classifications if needed — toggle any key between ConfigMap and Secret using the checkbox next to it.
+            </p>
+          </li>
+          <li className="flex flex-col gap-2 p-4 rounded-lg bg-muted/30 border">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">
+              4
+            </span>
+            <strong className="text-sm font-semibold text-foreground">Pick Output Tab</strong>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Pick your output format — switch between Docker Compose, Kubernetes ConfigMap, and Kubernetes Secret tabs.
+            </p>
+          </li>
+          <li className="flex flex-col gap-2 p-4 rounded-lg bg-muted/30 border">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">
+              5
+            </span>
+            <strong className="text-sm font-semibold text-foreground">Copy &amp; Deploy</strong>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Copy and paste the generated YAML directly into your docker-compose.yml or apply it with kubectl apply -f.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      {/* Section 2: Common Use Cases */}
+      <div className="flex flex-col gap-4">
+        <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+          <Layers size={18} className="text-primary shrink-0" />
+          Common Use Cases
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-md bg-primary/10 text-primary">
+                <Rocket size={18} />
+              </div>
+              <h3 className="font-semibold text-sm text-foreground">
+                Migrating a Node.js/Python App to Kubernetes
+              </h3>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Most local development setups store configuration in a single .env file, but Kubernetes deployments need that same configuration split across ConfigMaps and Secrets. Paste your existing .env file here to instantly generate both manifests, ready to apply with kubectl apply -f, without manually re-typing every key.
+            </p>
+          </div>
+
+          <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-md bg-primary/10 text-primary">
+                <GitBranch size={18} />
+              </div>
+              <h3 className="font-semibold text-sm text-foreground">
+                Setting Up CI/CD Secrets for GitHub Actions or GitLab CI
+              </h3>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              When moving a project into a CI/CD pipeline, sensitive values like API keys and database credentials need to be added as encrypted secrets rather than plain environment variables. This tool helps you quickly separate which keys need to be stored as pipeline secrets versus which can safely stay as regular config values.
+            </p>
+          </div>
+
+          <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-md bg-primary/10 text-primary">
+                <Box size={18} />
+              </div>
+              <h3 className="font-semibold text-sm text-foreground">
+                Add .env Variables to Docker Compose
+              </h3>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              If you're spinning up a local multi-container setup with Docker Compose, you likely already have a .env file from your app. Convert it directly into a valid environment: block — generating docker compose environment variables from your env file automatically — ready to paste straight into your docker-compose.yml.
+            </p>
+          </div>
+
+          <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-md bg-primary/10 text-primary">
+                <ShieldAlert size={18} />
+              </div>
+              <h3 className="font-semibold text-sm text-foreground">
+                Auditing an Existing .env File for Accidentally Exposed Secrets
+              </h3>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Old .env files often accumulate passwords, tokens, and connection strings without anyone tracking which values are actually sensitive. Running your file through this tool's automatic sensitive-key detection gives you a quick second opinion on what should never end up in a plaintext ConfigMap.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Structured Content Grid: Explanation and FAQ */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 border-t border-border max-w-5xl w-full mx-auto pb-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 border-t border-border max-w-6xl w-full mx-auto pb-4">
         {/* Left Column: Why Split Secrets & ConfigMaps */}
         <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
           <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
@@ -400,7 +513,7 @@ export function EnvToYaml() {
           </ul>
         </div>
 
-        {/* Right Column: FAQ Section */}
+        {/* Right Column: FAQ Section (7 Questions) */}
         <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
           <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
             <HelpCircle size={18} className="text-primary shrink-0" />
@@ -413,6 +526,14 @@ export function EnvToYaml() {
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 No. All parsing, sensitive key classification, base64 encoding, and YAML formatting execute entirely inside your web browser. No environment keys or secret values are ever uploaded, logged, or sent across the network.
+              </p>
+            </div>
+            <div className="pt-4">
+              <h3 className="text-sm font-semibold text-foreground mb-1.5">
+                How do I convert an .env file to a Kubernetes ConfigMap?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Paste your .env file into the input box, and the tool automatically splits it — non-sensitive keys go into the Kubernetes ConfigMap output tab as a ready-to-apply YAML manifest, while sensitive keys (passwords, tokens, credentials) are separated into the Secret tab instead.
               </p>
             </div>
             <div className="pt-4">
@@ -431,11 +552,88 @@ export function EnvToYaml() {
                 Yes. Standard browser btoa() fails on multi-byte UTF-8 characters. This converter uses the browser's TextEncoder to convert strings into binary byte arrays before base64 encoding, guaranteeing correct encoding for international characters and complex symbols.
               </p>
             </div>
+            <div className="pt-4">
+              <h3 className="text-sm font-semibold text-foreground mb-1.5">
+                Can I convert the YAML back into a .env file?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Not currently — this tool is one-directional (.env to YAML) since that's the far more common workflow. If you need the reverse, most .env variables can be reconstructed manually from a ConfigMap or Secret's data: section by decoding base64 values from Secrets.
+              </p>
+            </div>
+            <div className="pt-4">
+              <h3 className="text-sm font-semibold text-foreground mb-1.5">
+                What happens to comments and blank lines in my .env file?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Comments (lines starting with #) and blank lines are ignored during parsing and won't appear in the generated YAML output — only actual key-value pairs are converted.
+              </p>
+            </div>
+            <div className="pt-4">
+              <h3 className="text-sm font-semibold text-foreground mb-1.5">
+                Why isn't a key I expected marked as sensitive?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Sensitive detection checks both the key name (like PASSWORD, SECRET, TOKEN) and the value pattern (like scheme://user:pass@host connection strings). If a key doesn't match either pattern — for example, a custom internal name that doesn't hint at its sensitivity — it defaults to ConfigMap. You can always manually toggle it to Secret using the checkbox.
+              </p>
+            </div>
+            <div className="pt-4">
+              <h3 className="text-sm font-semibold text-foreground mb-1.5">
+                Does this tool validate my .env syntax?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                It handles common formats — quoted values, inline comments, empty values — but it isn't a strict linter. If a line looks malformed, it's best to double-check the parsed output in the Detected Keys panel before copying.
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* FAQ Schema */}
+      {/* HowTo Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            "name": "How to Convert .env to Docker Compose & Kubernetes YAML",
+            "description": "Step-by-step guide to convert .env files into Docker Compose environment blocks, Kubernetes ConfigMaps, and base64-encoded Secrets.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Paste .env Content",
+                "text": "Paste your .env file into the input box on the left, or use the sample provided."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Review Auto-Detected Keys",
+                "text": "Review the auto-detected keys — the tool automatically flags likely-sensitive values (passwords, tokens, connection strings) based on both key names and value patterns."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Adjust Classifications",
+                "text": "Adjust classifications if needed — toggle any key between ConfigMap and Secret using the checkbox next to it."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Pick Output Format",
+                "text": "Pick your output format — switch between Docker Compose, Kubernetes ConfigMap, and Kubernetes Secret tabs."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "name": "Copy Generated YAML",
+                "text": "Copy and paste the generated YAML directly into your docker-compose.yml or apply it with kubectl apply -f."
+              }
+            ]
+          })
+        }}
+      />
+
+      {/* FAQPage Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -453,6 +651,14 @@ export function EnvToYaml() {
               },
               {
                 "@type": "Question",
+                "name": "How do I convert an .env file to a Kubernetes ConfigMap?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste your .env file into the input box, and the tool automatically splits it — non-sensitive keys go into the Kubernetes ConfigMap output tab as a ready-to-apply YAML manifest, while sensitive keys (passwords, tokens, credentials) are separated into the Secret tab instead."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Why split the output into ConfigMap and Secret manifests?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -466,6 +672,38 @@ export function EnvToYaml() {
                   "@type": "Answer",
                   "text": "Yes. Standard browser btoa() fails on multi-byte UTF-8 characters. This converter uses the browser's TextEncoder to convert strings into binary byte arrays before base64 encoding, guaranteeing correct encoding for international characters and complex symbols."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert the YAML back into a .env file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not currently — this tool is one-directional (.env to YAML) since that's the far more common workflow. If you need the reverse, most .env variables can be reconstructed manually from a ConfigMap or Secret's data: section by decoding base64 values from Secrets."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to comments and blank lines in my .env file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Comments (lines starting with #) and blank lines are ignored during parsing and won't appear in the generated YAML output — only actual key-value pairs are converted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why isn't a key I expected marked as sensitive?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sensitive detection checks both the key name (like PASSWORD, SECRET, TOKEN) and the value pattern (like scheme://user:pass@host connection strings). If a key doesn't match either pattern — for example, a custom internal name that doesn't hint at its sensitivity — it defaults to ConfigMap. You can always manually toggle it to Secret using the checkbox."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this tool validate my .env syntax?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It handles common formats — quoted values, inline comments, empty values — but it isn't a strict linter. If a line looks malformed, it's best to double-check the parsed output in the Detected Keys panel before copying."
+                }
               }
             ]
           })
@@ -474,3 +712,4 @@ export function EnvToYaml() {
     </div>
   );
 }
+
