@@ -10,6 +10,7 @@ const tools = [
   { name: 'Contrast Checker', path: '/contrast-checker/' },
   { name: 'API Tester', path: '/api-tester/' },
   { name: '.env to YAML', path: '/env-to-yaml/' },
+  { name: 'Developer Guides', path: '/guides/' },
 ];
 
 export function TopBar({ setMobileOpen }: { setMobileOpen: (open: boolean) => void }) {
@@ -25,6 +26,7 @@ export function TopBar({ setMobileOpen }: { setMobileOpen: (open: boolean) => vo
       <button 
         className="md:hidden p-2 -ml-2 text-muted-foreground hover:bg-accent rounded-md"
         onClick={() => setMobileOpen(true)}
+        aria-label="Open navigation menu"
       >
         <Menu size={20} />
       </button>

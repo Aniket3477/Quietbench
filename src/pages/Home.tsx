@@ -203,11 +203,16 @@ export function Home() {
 
         {/* Section 6: In-Depth Developer Guides */}
         <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
-          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
-            <BookOpen size={18} className="text-primary shrink-0" />
-            In-Depth Developer Guides &amp; References
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+              <BookOpen size={18} className="text-primary shrink-0" />
+              In-Depth Developer Guides &amp; References
+            </h2>
+            <Link to="/guides/" className="text-primary hover:underline font-semibold text-xs flex items-center gap-1">
+              View All 14 Developer Guides &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div className="p-3 border rounded-md bg-muted/20 flex flex-col gap-1">
               <strong className="text-foreground text-sm">JSON Guides</strong>
               <Link to="/json-formatter/common-errors/" className="text-primary hover:underline font-medium">Common JSON Errors &amp; Fixes</Link>
@@ -219,7 +224,7 @@ export function Home() {
               <Link to="/regex-tester/cheat-sheet/" className="text-primary hover:underline font-medium">Regex Syntax Cheat Sheet</Link>
               <Link to="/regex-tester/invalid-regular-expression/" className="text-primary hover:underline font-medium">Fixing Invalid Regex Errors</Link>
               <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium">Cron Syntax Explained</Link>
-              <Link to="/cron-builder/every-5-minutes/" className="text-primary hover:underline font-medium">Every 5 Minutes Cron Pattern</Link>
+              <Link to="/cron-builder/cron-job-not-running/" className="text-primary hover:underline font-medium">Cron Job Not Running Fix</Link>
             </div>
             <div className="p-3 border rounded-md bg-muted/20 flex flex-col gap-1">
               <strong className="text-foreground text-sm">Design &amp; Networking</strong>
@@ -227,6 +232,13 @@ export function Home() {
               <Link to="/contrast-checker/wcag-contrast-ratio-formula/" className="text-primary hover:underline font-medium">Contrast Ratio Formula Math</Link>
               <Link to="/contrast-checker/failed-contrast-fix/" className="text-primary hover:underline font-medium">Fixing Failed Contrast Ratios</Link>
               <Link to="/api-tester/what-is-cors/" className="text-primary hover:underline font-medium">Understanding CORS Errors</Link>
+            </div>
+            <div className="p-3 border rounded-md bg-muted/20 flex flex-col gap-1">
+              <strong className="text-foreground text-sm">DevOps &amp; Config</strong>
+              <Link to="/env-to-yaml/secret-vs-configmap/" className="text-primary hover:underline font-medium">K8s Secret vs ConfigMap</Link>
+              <Link to="/env-to-yaml/docker-compose-env-file-vs-environment/" className="text-primary hover:underline font-medium">Docker Compose env_file</Link>
+              <Link to="/cron-builder/every-5-minutes/" className="text-primary hover:underline font-medium">Every 5 Minutes Cron</Link>
+              <Link to="/guides/" className="text-primary hover:underline font-medium">Browse All Guides &rarr;</Link>
             </div>
           </div>
         </div>

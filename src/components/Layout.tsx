@@ -25,6 +25,7 @@ export function Layout() {
       '/cron-builder': 'Cron Builder - Quietbench',
       '/cron-builder/syntax-explained': 'Cron Job Schedule Format Explained — 6-Field Crontab Syntax',
       '/cron-builder/every-5-minutes': 'Cron Expression for Every 5 Minutes (and Every N Minutes)',
+      '/cron-builder/cron-job-not-running': 'Cron Job Not Running: A Practical Debugging Checklist',
       '/contrast-checker': 'Contrast Checker - Quietbench',
       '/contrast-checker/aa-vs-aaa': 'WCAG AA vs AAA Color Contrast: What\'s the Difference?',
       '/contrast-checker/wcag-contrast-ratio-formula': 'The WCAG Contrast Ratio Formula, Explained Step by Step',
@@ -32,12 +33,17 @@ export function Layout() {
       '/api-tester': 'API Tester - Quietbench',
       '/api-tester/what-is-cors': '"No \'Access-Control-Allow-Origin\' header is present" — what it means and how to fix it',
       '/env-to-yaml': '.env to Docker Compose & Kubernetes YAML Converter | Quietbench',
+      '/env-to-yaml/secret-vs-configmap': 'Kubernetes Secret vs ConfigMap: What Goes Where',
+      '/env-to-yaml/docker-compose-env-file-vs-environment': 'Docker Compose: env_file vs environment Explained',
+      '/guides': 'Developer Reference Guides & Debugging Tutorials — Quietbench',
       '/about': 'About - Quietbench',
       '/contact': 'Contact - Quietbench',
       '/privacy-policy': 'Privacy Policy — Quietbench',
       '/terms': 'Terms of Service — Quietbench',
     };
-    document.title = titles[pathname] || 'Quietbench';
+    const isKnownRoute = Boolean(titles[pathname]);
+    const title = titles[pathname] || '404: Page Not Found — Quietbench';
+    document.title = title;
 
     const descriptions: Record<string, string> = {
       '/': 'Free, no-signup developer tools: JSON formatter, regex tester, cron builder, contrast checker & API tester. Runs in your browser.',
@@ -54,18 +60,21 @@ export function Layout() {
       '/regex-tester/invalid-regular-expression': 'Fix "SyntaxError: Invalid regular expression" and similar errors in JavaScript, Python, Java, and .NET. Covers unescaped characters, unbalanced groups, and bad quantifiers.',
       '/cron-builder/syntax-explained': 'Learn the cron job schedule format, crontab syntax, and cron table structure. See 5-field and 6-field cron formats with concrete examples.',
       '/cron-builder/every-5-minutes': 'The cron expression for every 5 minutes is */5 * * * *. Covers the step-value syntax, common intervals, and mistakes to avoid when scheduling cron jobs.',
+      '/cron-builder/cron-job-not-running': 'Step-by-step diagnostic checklist covering minimal cron PATH environments, missing trailing newlines, unescaped percent symbols, and syslog inspection.',
       '/contrast-checker/aa-vs-aaa': 'Learn the difference between WCAG AA and AAA contrast standards with real examples. Check your colors instantly with our free contrast checker tool.',
       '/contrast-checker/wcag-contrast-ratio-formula': 'How is WCAG contrast ratio calculated? A step-by-step breakdown of the relative luminance formula, with a worked example and the AA/AAA thresholds.',
       '/contrast-checker/failed-contrast-fix': 'How to fix a failed WCAG contrast check: darken or lighten colors, qualify for the large-text threshold, add backgrounds, and verify with our free checker.',
       '/api-tester/what-is-cors': 'Learn how to fix the "No Access-Control-Allow-Origin header is present" console error, why your browser blocks CORS requests, and how to configure your server.',
+      '/env-to-yaml/secret-vs-configmap': 'Understand the difference between Kubernetes ConfigMaps and Secrets, base64 encoding mechanics, security implications, and automated key sensitivity detection.',
+      '/env-to-yaml/docker-compose-env-file-vs-environment': 'Detailed analysis of Docker Compose configuration mechanics, variable precedence, .env interpolation vs container runtime injection, and quoting rules.',
+      '/guides': 'In-depth technical guides, crontab syntax rules, regex patterns, WCAG contrast formulas, and container configuration tutorials. Free and open source.',
       '/about': 'Quietbench is a collection of 5 free, privacy-first developer utilities—including formatting, regex, cron, accessibility, and API testing tools.',
       '/contact': 'Get in touch with the Quietbench team. We welcome your feedback, bug reports, and suggestions for improving our client-side developer tools.',
       '/privacy-policy': 'Quietbench is a 100% serverless, local-first site. All tools run entirely in your browser; we never collect, store, or transmit your data.',
       '/terms': 'The terms of service for Quietbench: free, browser-based developer tools provided as-is, with no warranty and no user accounts.',
     };
 
-    const title = titles[pathname] || 'Quietbench';
-    const description = descriptions[pathname] || 'Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser.';
+    const description = descriptions[pathname] || 'The page you requested does not exist on Quietbench. Browse our free, browser-based developer tools instead.';
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -75,7 +84,20 @@ export function Layout() {
     }
     metaDesc.setAttribute('content', description);
 
-    // Set canonical link tag
+    // Robots tag: noindex for unknown routes (404)
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    if (!isKnownRoute) {
+      if (!metaRobots) {
+        metaRobots = document.createElement('meta');
+        metaRobots.setAttribute('name', 'robots');
+        document.head.appendChild(metaRobots);
+      }
+      metaRobots.setAttribute('content', 'noindex, follow');
+    } else if (metaRobots) {
+      metaRobots.remove();
+    }
+
+    // Set canonical link tag (only for valid known routes)
     const SITE_URL = 'https://quietbench.dev';
     const canonicalPath = location.pathname === '/'
       ? '/'
@@ -83,12 +105,16 @@ export function Layout() {
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    if (isKnownRoute) {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonicalUrl);
+    } else if (canonicalLink) {
+      canonicalLink.remove();
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
 
     // Set Open Graph & Twitter Card tags
     const metaTags = [
@@ -178,10 +204,13 @@ export function Layout() {
       '/regex-tester/invalid-regular-expression',
       '/cron-builder/syntax-explained',
       '/cron-builder/every-5-minutes',
+      '/cron-builder/cron-job-not-running',
       '/contrast-checker/aa-vs-aaa',
       '/contrast-checker/wcag-contrast-ratio-formula',
       '/contrast-checker/failed-contrast-fix',
-      '/api-tester/what-is-cors'
+      '/api-tester/what-is-cors',
+      '/env-to-yaml/secret-vs-configmap',
+      '/env-to-yaml/docker-compose-env-file-vs-environment'
     ].includes(pathname)) {
       let parentPath = '';
       let parentName = '';
@@ -200,6 +229,9 @@ export function Layout() {
       } else if (pathname.startsWith('/api-tester/')) {
         parentPath = '/api-tester';
         parentName = 'API Tester';
+      } else if (pathname.startsWith('/env-to-yaml/')) {
+        parentPath = '/env-to-yaml';
+        parentName = '.env to YAML';
       }
 
       schemaData = [
@@ -252,7 +284,8 @@ export function Layout() {
       '/about',
       '/contact',
       '/privacy-policy',
-      '/terms'
+      '/terms',
+      '/guides'
     ].includes(pathname)) {
       schemaData = {
         "@context": "https://schema.org",
@@ -276,7 +309,7 @@ export function Layout() {
       jsonLdScript.remove();
     }
 
-    // ── AdSense Auto Ads: load only on content-rich pages ──
+    // ── AdSense Auto Ads: load only on content-rich pages (skip during prerender) ──
     const AD_EXCLUDED = [
       '/',              // thin homepage
       '/about',         // thin static
@@ -288,7 +321,8 @@ export function Layout() {
       '/contrast-checker', // thin tool
       '/api-tester',    // thin tool
     ];
-    const adsAllowed = !AD_EXCLUDED.includes(pathname);
+    const isPrerender = typeof window !== 'undefined' && Boolean((window as any).__PRERENDER__);
+    const adsAllowed = isKnownRoute && !AD_EXCLUDED.includes(pathname) && !isPrerender;
     const AD_SCRIPT_ID = 'adsense-autoads';
     const AD_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7614332685309006';
     const existingAdScript = document.getElementById(AD_SCRIPT_ID) as HTMLScriptElement | null;
@@ -321,6 +355,7 @@ export function Layout() {
           <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} Quietbench. Runs entirely in your browser.</p>
             <div className="flex gap-4">
+              <Link to="/guides/" className="hover:text-primary transition-colors">Guides</Link>
               <Link to="/about/" className="hover:text-primary transition-colors">About</Link>
               <Link to="/contact/" className="hover:text-primary transition-colors">Contact</Link>
               <Link to="/privacy-policy/" className="hover:text-primary transition-colors">Privacy Policy</Link>

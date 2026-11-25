@@ -55,6 +55,8 @@ export function CronBuilder() {
           <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium">Cron Syntax Explained</Link>
           <span>•</span>
           <Link to="/cron-builder/every-5-minutes/" className="text-primary hover:underline font-medium">Every 5 Minutes Cron</Link>
+          <span>•</span>
+          <Link to="/cron-builder/cron-job-not-running/" className="text-primary hover:underline font-medium">Cron Not Running Fix</Link>
         </div>
       </div>
 
@@ -310,6 +312,11 @@ export function CronBuilder() {
               <li>
                 <Link to="/cron-builder/every-5-minutes/" className="text-primary hover:underline font-medium flex items-center gap-1">
                   How to Set Up an "Every 5 Minutes" Cron Expression <ArrowRight size={12} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/cron-builder/cron-job-not-running/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Cron Job Not Running: Practical Troubleshooting Guide <ArrowRight size={12} />
                 </Link>
               </li>
             </ul>

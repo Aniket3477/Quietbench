@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   FileCode,
   Lock,
@@ -94,6 +95,14 @@ export function EnvToYaml() {
         <p className="text-muted-foreground mt-1">
           Convert .env files into Docker Compose environment blocks, Kubernetes ConfigMaps, and base64-encoded Secrets with automatic sensitive key detection. Whether you need to pass .env variables to Docker Compose or convert an env file to a Kubernetes ConfigMap, this tool handles both in seconds.
         </p>
+        <div className="mt-2 text-xs text-muted-foreground flex gap-2 flex-wrap items-center">
+          <span className="font-semibold text-foreground">Guides:</span>
+          <Link to="/env-to-yaml/secret-vs-configmap/" className="text-primary hover:underline font-medium">Kubernetes Secret vs ConfigMap</Link>
+          <span>•</span>
+          <Link to="/env-to-yaml/docker-compose-env-file-vs-environment/" className="text-primary hover:underline font-medium">Docker Compose env_file vs environment</Link>
+          <span>•</span>
+          <Link to="/guides/" className="text-primary hover:underline font-medium">All Developer Guides</Link>
+        </div>
       </div>
 
       {/* Privacy Notice */}

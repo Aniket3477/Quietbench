@@ -47,6 +47,41 @@ async function prerender() {
   const context = await browser.newContext();
   const page = await context.newPage();
 
+  // Flag prerender mode so client components can suppress runtime ads
+  await page.addInitScript(() => {
+    window.__PRERENDER__ = true;
+  });
+
+  // Block ad and analytics network requests during prerendering
+  await page.route('**/*', route => {
+    const reqUrl = route.request().url().toLowerCase();
+    if (
+      reqUrl.includes('googlesyndication.com') ||
+      reqUrl.includes('doubleclick.net') ||
+      reqUrl.includes('googleadservices.com') ||
+      reqUrl.includes('google-analytics') ||
+      reqUrl.includes('googletagmanager') ||
+      reqUrl.includes('googletagservices') ||
+      reqUrl.includes('cloudflareinsights')
+    ) {
+      return route.abort();
+    }
+    return route.continue();
+  });
+
+  function sanitizeHtml(rawHtml) {
+    let cleaned = rawHtml;
+    // Strip origin-trial meta tags
+    cleaned = cleaned.replace(/<meta\s+http-equiv=["']origin-trial["'][^>]*>/gi, '');
+    // Strip any leftover <ins class="adsbygoogle"...>...</ins>
+    cleaned = cleaned.replace(/<ins\b[^>]*class=["'][^"']*adsbygoogle[^"']*["'][^>]*>[\s\S]*?<\/ins>/gi, '');
+    // Strip any DoubleClick / AdSense / Recaptcha / Google iframes
+    cleaned = cleaned.replace(/<iframe\b[^>]*(?:googleads|doubleclick|recaptcha|google_esf|aswift)[^>]*>[\s\S]*?<\/iframe>/gi, '');
+    // Strip leftover adsense script tags if any were rendered
+    cleaned = cleaned.replace(/<script\b[^>]*id=["']adsense-autoads["'][^>]*>[\s\S]*?<\/script>/gi, '');
+    return cleaned;
+  }
+
   const results = [];
 
   for (const route of ROUTES) {
@@ -59,8 +94,9 @@ async function prerender() {
       // Small extra wait for any requestAnimationFrame-based rendering
       await page.waitForTimeout(500);
 
-      // 3. Capture the fully-rendered HTML
-      const html = await page.content();
+      // 3. Capture the fully-rendered HTML and sanitize ad artifacts
+      const rawHtml = await page.content();
+      const html = sanitizeHtml(rawHtml);
 
       // 4. Write to the correct path in dist/
       let outputPath;
