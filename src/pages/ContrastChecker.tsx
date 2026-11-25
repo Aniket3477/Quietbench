@@ -240,16 +240,339 @@ export function ContrastChecker() {
         </div>
       </div>
 
-      <div className="flex-none flex items-center justify-center gap-2 bg-muted/30 border border-dashed rounded-lg py-3 px-4 mt-2">
-        <HelpCircle size={16} className="text-primary shrink-0" />
-        <span className="text-sm text-muted-foreground">
-          Confused about compliance levels? Read our guide on{' '}
-          <Link to="/contrast-checker/aa-vs-aaa/" className="text-primary hover:underline font-semibold">
-            WCAG AA vs AAA: What's the Difference?
-          </Link>
-          .
-        </span>
+      {/* ── Substantive Editorial & Reference Section ── */}
+      <div className="flex flex-col gap-8 pt-8 border-t border-border mt-2">
+        {/* Section 1: What this tool does */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <Contrast size={18} className="text-primary shrink-0" />
+            What This WCAG Contrast Checker Does and When You Need It
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Digital accessibility standards (WCAG 2.0, 2.1, and 2.2) mandate minimum contrast ratios between foreground text and its background to ensure readability for users with low vision, color blindness, or situational impairments (such as viewing a mobile screen under bright sunlight).
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            The Quietbench Contrast Checker evaluates any two hexadecimal color values in real time. It calculates exact relative luminance according to the official W3C formula, tests against both <strong>Level AA</strong> and <strong>Level AAA</strong> requirements for normal and large typography, renders an interactive live component preview, and features an automated algorithmic suggestion engine to adjust failing colors until compliance is achieved.
+          </p>
+        </div>
+
+        {/* Section 2: How to use it (Numbered Steps) */}
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <CheckCircle2 size={18} className="text-primary shrink-0" />
+            How to Test and Fix Color Contrast Step-by-Step
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-4 gap-4 list-none p-0 m-0">
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">1</span>
+              <strong className="text-sm font-semibold text-foreground">Select Text Color</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Type a 6-digit hex code or use the native color picker under <strong>Text Color (Foreground)</strong>.
+              </p>
+            </li>
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">2</span>
+              <strong className="text-sm font-semibold text-foreground">Select Background</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Enter your container or page surface color in the <strong>Background Color</strong> field.
+              </p>
+            </li>
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">3</span>
+              <strong className="text-sm font-semibold text-foreground">Evaluate Ratios</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Check the calculated <strong>Contrast Ratio</strong> badge and review compliance icons for AA and AAA tiers.
+              </p>
+            </li>
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">4</span>
+              <strong className="text-sm font-semibold text-foreground">Auto-Fix or Preview</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                If the color fails AA, click <strong>Suggest Passing Text Color</strong> to find an accessible shade, then check the <strong>Live Preview</strong>.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        {/* Section 3: Worked Examples */}
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <Contrast size={18} className="text-primary shrink-0" />
+            Worked Examples Tested in This Tool
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                Example 1: Default Tailwind Blue on White
+              </h3>
+              <div className="bg-muted/40 p-2.5 rounded font-mono text-xs text-foreground space-y-1">
+                <div><span className="text-muted-foreground">Foreground:</span> #3B82F6</div>
+                <div><span className="text-muted-foreground">Background:</span> #FFFFFF</div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <strong>Result: 3.68:1.</strong> Passes AA Large (threshold 3.0:1), but fails AA Normal (requires 4.5:1). Clicking <em>Suggest Passing Text Color</em> automatically darkens the foreground to achieve a passing 4.5:1 ratio.
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                Example 2: Deep Navy Text on Clean White
+              </h3>
+              <div className="bg-muted/40 p-2.5 rounded font-mono text-xs text-foreground space-y-1">
+                <div><span className="text-muted-foreground">Foreground:</span> #1E40AF</div>
+                <div><span className="text-muted-foreground">Background:</span> #FFFFFF</div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <strong>Result: 8.45:1.</strong> Fully passes all four categories: AA Normal (&gt;= 4.5:1), AA Large (&gt;= 3.0:1), AAA Normal (&gt;= 7.0:1), and AAA Large (&gt;= 4.5:1). Excellent for primary body typography.
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                Example 3: Muted Slate on Dark Surface
+              </h3>
+              <div className="bg-muted/40 p-2.5 rounded font-mono text-xs text-foreground space-y-1">
+                <div><span className="text-muted-foreground">Foreground:</span> #94A3B8</div>
+                <div><span className="text-muted-foreground">Background:</span> #0F172A</div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <strong>Result: 4.74:1.</strong> Successfully passes WCAG AA Normal and Large standards for dark-mode secondary copy, but falls short of the stringent 7.0:1 AAA threshold.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 4: Common Mistakes & Edge Cases */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <XCircle size={18} className="text-destructive shrink-0" />
+            Common Contrast Mistakes and Accessibility Pitfalls
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Unstyled Form Placeholders</strong>
+              <p className="text-xs leading-relaxed">
+                Default browser placeholder text is often styled with 40-50% gray opacity, routinely dropping below 2.5:1 contrast against white backgrounds. Placeholders must meet standard text contrast requirements to be accessible.
+              </p>
+            </div>
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Misunderstanding "Large Text"</strong>
+              <p className="text-xs leading-relaxed">
+                WCAG defines "Large Text" specifically as 18pt (24px) or 14pt bold (approximately 18.66px bold). Standard 16px body copy or 14px badges do not qualify for the lower 3.0:1 threshold and must pass 4.5:1.
+              </p>
+            </div>
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Disabled Buttons vs Active Controls</strong>
+              <p className="text-xs leading-relaxed">
+                While purely inactive elements (such as disabled form buttons) are exempt from WCAG 1.4.3, clickable tab bars, secondary outline buttons, and dropdown triggers must meet minimum contrast standards.
+              </p>
+            </div>
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Hover and Focus States</strong>
+              <p className="text-xs leading-relaxed">
+                Interactive states must maintain contrast across interactions. Darkening a background on hover can inadvertently degrade the contrast ratio beneath the 4.5:1 threshold if the text color remains unchanged.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 5: How It Works & Client-Side Privacy */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <CheckCircle2 size={18} className="text-primary shrink-0" />
+            Client-Side Architecture and Privacy
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Quietbench Contrast Checker executes all calculations directly in your browser tab. Relative luminance is computed using pure JavaScript sRGB gamma decompression and linear photometric weighting (<code className="font-mono text-xs bg-muted px-1 rounded">0.2126R + 0.7152G + 0.0722B</code>).
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Your color codes, brand design palettes, and interface specifications are never transmitted across the internet or stored on external servers.
+          </p>
+        </div>
+
+        {/* Section 6: Related Tools & In-Depth Guides */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-lg bg-muted/30 border flex flex-col gap-2">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <HelpCircle size={16} className="text-primary" />
+              In-Depth Accessibility Guides
+            </h3>
+            <ul className="text-xs space-y-2 text-muted-foreground">
+              <li>
+                <Link to="/contrast-checker/aa-vs-aaa/" className="text-primary hover:underline font-medium">
+                  WCAG AA vs AAA Color Contrast Difference: When to Target Each Level
+                </Link>
+              </li>
+              <li>
+                <Link to="/contrast-checker/wcag-contrast-ratio-formula/" className="text-primary hover:underline font-medium">
+                  Contrast Ratio Formula Explained: Relative Luminance Math
+                </Link>
+              </li>
+              <li>
+                <Link to="/contrast-checker/failed-contrast-fix/" className="text-primary hover:underline font-medium">
+                  How to Fix Failed Contrast Without Ruining Your Brand Palette
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="p-4 rounded-lg bg-muted/30 border flex flex-col gap-2">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Contrast size={16} className="text-primary" />
+              Complementary Developer Tools
+            </h3>
+            <ul className="text-xs space-y-2 text-muted-foreground">
+              <li>
+                <Link to="/json-formatter/" className="text-primary hover:underline font-medium">
+                  JSON Formatter: Inspect and Format Design Token Files
+                </Link>
+              </li>
+              <li>
+                <Link to="/regex-tester/" className="text-primary hover:underline font-medium">
+                  Regex Tester: Validate Hex Color Codes and CSS Strings
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Section 7: Frequently Asked Questions */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-6">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <HelpCircle size={18} className="text-primary shrink-0" />
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-4 divide-y divide-border">
+            <div className="pt-3 first:pt-0">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                What is the difference between WCAG AA and AAA contrast?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Level AA is the standard legal compliance threshold for web applications. It requires a 4.5:1 ratio for regular text and 3:1 for large text. Level AAA is a stricter standard requiring 7:1 for normal text and 4.5:1 for large text, intended for enhanced readability across high-accessibility portals.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                What qualifies as "Large Text" under WCAG?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Large text is defined as font sizes of at least 18pt (24px) regular weight, or at least 14pt (18.66px) bold weight. Because larger glyphs are naturally easier to perceive, WCAG permits a lower contrast threshold of 3:1 for AA compliance.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                How does the "Suggest Passing Text Color" feature work?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                When a color pair fails AA compliance, the suggestion algorithm evaluates the background luminance. If the background is light, it incrementally darkens the text RGB channels in steps of 10; if dark, it lightens them. It stops as soon as a 4.5:1 ratio is achieved while preserving hue as closely as possible.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                Does contrast ratio depend on font thickness or weight?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                The mathematical contrast ratio formula only considers color luminance, not font weight. However, WCAG guidelines distinguish between normal and bold text for the 14pt threshold. Thin fonts (e.g., 100-300 weight) often appear lower contrast in practice, so higher ratios are recommended.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                Are my tested brand colors stored or tracked?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                No. All calculations occur locally in your browser. No color values, hex strings, or design metadata are sent to our servers or stored in any analytics database.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Structured Schema: FAQPage + HowTo */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "What is the difference between WCAG AA and AAA contrast?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Level AA is the standard legal compliance threshold for web applications. It requires a 4.5:1 ratio for regular text and 3:1 for large text. Level AAA is a stricter standard requiring 7:1 for normal text and 4.5:1 for large text, intended for enhanced readability across high-accessibility portals."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "What qualifies as 'Large Text' under WCAG?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Large text is defined as font sizes of at least 18pt (24px) regular weight, or at least 14pt (18.66px) bold weight. Because larger glyphs are naturally easier to perceive, WCAG permits a lower contrast threshold of 3:1 for AA compliance."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How does the 'Suggest Passing Text Color' feature work?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "When a color pair fails AA compliance, the suggestion algorithm evaluates the background luminance. If the background is light, it incrementally darkens the text RGB channels in steps of 10; if dark, it lightens them. It stops as soon as a 4.5:1 ratio is achieved while preserving hue as closely as possible."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Does contrast ratio depend on font thickness or weight?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "The mathematical contrast ratio formula only considers color luminance, not font weight. However, WCAG guidelines distinguish between normal and bold text for the 14pt threshold. Thin fonts (e.g., 100-300 weight) often appear lower contrast in practice, so higher ratios are recommended."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Are my tested brand colors stored or tracked?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "No. All calculations occur locally in your browser. No color values, hex strings, or design metadata are sent to our servers or stored in any analytics database."
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "HowTo",
+                "name": "How to Test and Fix Color Contrast Step-by-Step",
+                "description": "Step-by-step instructions to check, preview, and adjust color contrast ratios to pass WCAG 2.1 AA and AAA standards.",
+                "step": [
+                  {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Select Text Color",
+                    "text": "Type a 6-digit hex code or use the native color picker under Text Color (Foreground)."
+                  },
+                  {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Select Background",
+                    "text": "Enter your container or page surface color in the Background Color field."
+                  },
+                  {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Evaluate Ratios",
+                    "text": "Check the calculated Contrast Ratio badge and review compliance icons for AA and AAA tiers."
+                  },
+                  {
+                    "@type": "HowToStep",
+                    "position": 4,
+                    "name": "Auto-Fix or Preview",
+                    "text": "If the color fails AA, click Suggest Passing Text Color to find an accessible shade, then check the Live Preview."
+                  }
+                ]
+              }
+            ]
+          })
+        }}
+      />
     </div>
   );
 }

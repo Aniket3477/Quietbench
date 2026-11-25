@@ -9,6 +9,10 @@ export function Layout() {
   const location = useLocation();
 
   useEffect(() => {
+    // Normalize the path so '/json-formatter/' and '/json-formatter' resolve the
+    // same metadata. Canonicalization already strips/adds trailing slashes; the
+    // lookups below must not miss just because of one.
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
     const titles: Record<string, string> = {
       '/': 'Quietbench — Free Developer Utilities',
       '/json-formatter': 'JSON Formatter - Quietbench',
@@ -31,8 +35,9 @@ export function Layout() {
       '/about': 'About - Quietbench',
       '/contact': 'Contact - Quietbench',
       '/privacy-policy': 'Privacy Policy — Quietbench',
+      '/terms': 'Terms of Service — Quietbench',
     };
-    document.title = titles[location.pathname] || 'Quietbench';
+    document.title = titles[pathname] || 'Quietbench';
 
     const descriptions: Record<string, string> = {
       '/': 'Free, no-signup developer tools: JSON formatter, regex tester, cron builder, contrast checker & API tester. Runs in your browser.',
@@ -56,10 +61,11 @@ export function Layout() {
       '/about': 'Quietbench is a collection of 5 free, privacy-first developer utilities—including formatting, regex, cron, accessibility, and API testing tools.',
       '/contact': 'Get in touch with the Quietbench team. We welcome your feedback, bug reports, and suggestions for improving our client-side developer tools.',
       '/privacy-policy': 'Quietbench is a 100% serverless, local-first site. All tools run entirely in your browser; we never collect, store, or transmit your data.',
+      '/terms': 'The terms of service for Quietbench: free, browser-based developer tools provided as-is, with no warranty and no user accounts.',
     };
 
-    const title = titles[location.pathname] || 'Quietbench';
-    const description = descriptions[location.pathname] || 'Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser.';
+    const title = titles[pathname] || 'Quietbench';
+    const description = descriptions[pathname] || 'Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser.';
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -116,9 +122,8 @@ export function Layout() {
       element.setAttribute('content', tag.content);
     });
 
-    // Inject/replace structured JSON-LD data
+    // Inject/replace structured JSON-LD data (uses normalized `pathname` from above)
     let schemaData: any = null;
-    const pathname = location.pathname;
 
     if (pathname === '/') {
       schemaData = [
@@ -246,7 +251,8 @@ export function Layout() {
     } else if ([
       '/about',
       '/contact',
-      '/privacy-policy'
+      '/privacy-policy',
+      '/terms'
     ].includes(pathname)) {
       schemaData = {
         "@context": "https://schema.org",
@@ -269,6 +275,38 @@ export function Layout() {
     } else if (jsonLdScript) {
       jsonLdScript.remove();
     }
+
+    // ── AdSense Auto Ads: load only on content-rich pages ──
+    const AD_EXCLUDED = [
+      '/',              // thin homepage
+      '/about',         // thin static
+      '/contact',       // legal/utility
+      '/terms',         // legal
+      '/privacy-policy', // legal
+      '/regex-tester',  // thin tool
+      '/cron-builder',  // thin tool
+      '/contrast-checker', // thin tool
+      '/api-tester',    // thin tool
+    ];
+    const adsAllowed = !AD_EXCLUDED.includes(pathname);
+    const AD_SCRIPT_ID = 'adsense-autoads';
+    const AD_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7614332685309006';
+    const existingAdScript = document.getElementById(AD_SCRIPT_ID) as HTMLScriptElement | null;
+
+    if (adsAllowed && !existingAdScript) {
+      const s = document.createElement('script');
+      s.id = AD_SCRIPT_ID;
+      s.async = true;
+      s.src = AD_SRC;
+      s.crossOrigin = 'anonymous';
+      document.head.appendChild(s);
+    } else if (!adsAllowed && existingAdScript) {
+      existingAdScript.remove();
+      // Hide any Auto-Ads injected slots so they don't linger after navigation
+      document.querySelectorAll('ins.adsbygoogle').forEach(el => {
+        (el as HTMLElement).style.display = 'none';
+      });
+    }
   }, [location]);
 
   return (
@@ -286,6 +324,7 @@ export function Layout() {
               <Link to="/about/" className="hover:text-primary transition-colors">About</Link>
               <Link to="/contact/" className="hover:text-primary transition-colors">Contact</Link>
               <Link to="/privacy-policy/" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <Link to="/terms/" className="hover:text-primary transition-colors">Terms</Link>
             </div>
           </div>
         </footer>

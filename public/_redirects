@@ -1,1 +1,9 @@
-/*  /index.html  200
+# No SPA catch-all here on purpose.
+#
+# Every route is prerendered to dist/<route>/index.html by scripts/prerender.mjs,
+# so static serving handles all real URLs. Unknown paths fall through to
+# dist/404.html, which Cloudflare Pages serves with a real HTTP 404 status.
+#
+# Re-adding "/*  /index.html  200" would turn every unknown URL into a
+# soft 404 (HTTP 200 + homepage content) again.
+

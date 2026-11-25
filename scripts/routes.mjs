@@ -18,7 +18,7 @@ export const SITE_URL = 'https://quietbench.dev';
  *   1.0 — homepage
  *   0.8 — tool landing pages
  *   0.7 — long-tail support / guide pages under tools
- *   0.5 — informational pages (about, contact, privacy)
+ *   0.5 — informational / legal pages (about, contact, privacy, terms)
  */
 export const ROUTES = [
   { path: '/',                                        priority: 1.0 },
@@ -42,6 +42,7 @@ export const ROUTES = [
   { path: '/about',                                   priority: 0.5 },
   { path: '/contact',                                 priority: 0.5 },
   { path: '/privacy-policy',                          priority: 0.5 },
+  { path: '/terms',                                   priority: 0.5 },
 ];
 
 /** Just the path strings, for scripts that only need the list. */

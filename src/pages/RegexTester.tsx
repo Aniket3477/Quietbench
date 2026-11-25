@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Regex, Code, HelpCircle } from 'lucide-react';
+import { Regex, Code, HelpCircle, CheckCircle2, AlertTriangle, BookOpen, ShieldCheck, ArrowRight, Layers } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const PRESETS = [
@@ -304,6 +304,330 @@ export function RegexTester() {
           </div>
         </div>
       </div>
+
+      {/* ── Substantive Editorial & Reference Section ── */}
+      <div className="flex flex-col gap-8 pt-8 border-t border-border mt-4">
+        {/* Section 1: What this tool does */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <BookOpen size={18} className="text-primary shrink-0" />
+            What This Regex Tester Does and When You Need It
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Regular expressions are foundational for validating user input, parsing log formats, tokenizing text, and writing automated extraction pipelines. However, differences between regex dialects and small syntax errors frequently introduce production bugs.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            The Quietbench Regex Tester provides a zero-latency, client-side debugging environment powered directly by your browser's native JavaScript <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">RegExp</code> engine. As you type, the engine evaluates your expression against the test string in real time, overlays synchronized visual highlights, identifies full matches and individual capture groups, and catches syntax errors with exact engine error messages.
+          </p>
+        </div>
+
+        {/* Section 2: How to use it (Numbered Steps) */}
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <Layers size={18} className="text-primary shrink-0" />
+            How to Test Regular Expressions Step-by-Step
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-4 gap-4 list-none p-0 m-0">
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">1</span>
+              <strong className="text-sm font-semibold text-foreground">Enter Pattern</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Type or paste your pattern into the <strong>Regular Expression</strong> field between the delimiting slashes.
+              </p>
+            </li>
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">2</span>
+              <strong className="text-sm font-semibold text-foreground">Configure Flags</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Toggle flags like <strong>Global (g)</strong> to find all occurrences, <strong>Case Insensitive (i)</strong>, or <strong>Multiline (m)</strong>.
+              </p>
+            </li>
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">3</span>
+              <strong className="text-sm font-semibold text-foreground">Supply Test String</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Paste your sample text into the <strong>Test String</strong> area. Matches highlight immediately with synchronized scrolling.
+              </p>
+            </li>
+            <li className="flex flex-col gap-2 p-4 rounded-lg bg-card border shadow-sm">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm">4</span>
+              <strong className="text-sm font-semibold text-foreground">Inspect Results</strong>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Review match indices, full matched text, and separated capture groups in the <strong>Match Results</strong> panel.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        {/* Section 3: Worked Examples */}
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <CheckCircle2 size={18} className="text-primary shrink-0" />
+            Worked Examples Tested in This Tool
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                Example 1: Parsing Key-Value Assignment Strings
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Useful for extracting environment flags or config statements from raw text files:
+              </p>
+              <div className="bg-muted/40 p-3 rounded font-mono text-xs text-foreground space-y-1">
+                <div><span className="text-muted-foreground">Pattern:</span> <code>([a-zA-Z_]\w*)\s*=\s*"([^"]*)"</code></div>
+                <div><span className="text-muted-foreground">Flags:</span> <code>g</code></div>
+                <div><span className="text-muted-foreground">Input:</span> <code>host="db.internal" port="5432"</code></div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <strong>Match Results output:</strong> Match 1 extracts full string <code className="text-xs bg-muted px-1 rounded font-mono">host="db.internal"</code> with Group 1 = <code className="text-xs bg-muted px-1 rounded font-mono">host</code> and Group 2 = <code className="text-xs bg-muted px-1 rounded font-mono">db.internal</code>. Match 2 extracts <code className="text-xs bg-muted px-1 rounded font-mono">port="5432"</code> with Group 1 = <code className="text-xs bg-muted px-1 rounded font-mono">port</code> and Group 2 = <code className="text-xs bg-muted px-1 rounded font-mono">5432</code>.
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                Example 2: Validating Strict ISO 8601 Date Strings
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Validating formatted calendar dates (<code className="text-xs bg-muted px-1 rounded font-mono">YYYY-MM-DD</code>) without false positives:
+              </p>
+              <div className="bg-muted/40 p-3 rounded font-mono text-xs text-foreground space-y-1">
+                <div><span className="text-muted-foreground">Pattern:</span> <code>^\d&#123;4&#125;-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$</code></div>
+                <div><span className="text-muted-foreground">Flags:</span> <code>(none)</code></div>
+                <div><span className="text-muted-foreground">Input:</span> <code>2026-10-01</code></div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <strong>Match Results output:</strong> Yields 1 match covering the full input string. Testing against an invalid date like <code className="text-xs bg-muted px-1 rounded font-mono">2026-19-01</code> correctly produces 0 matches because the non-capturing month group rejects values above 12.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 4: Common Mistakes & Edge Cases */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <AlertTriangle size={18} className="text-primary shrink-0" />
+            Common Regex Mistakes and Edge Cases
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Missing the Global Flag</strong>
+              <p className="text-xs leading-relaxed">
+                Without the <code className="font-mono text-xs bg-muted px-1 rounded">g</code> flag, <code className="font-mono text-xs bg-muted px-1 rounded">RegExp.exec()</code> terminates immediately after the first match. If your text contains multiple occurrences, enable <code className="font-mono text-xs bg-muted px-1 rounded">g</code> to highlight all instances.
+              </p>
+            </div>
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Unescaped Metacharacters</strong>
+              <p className="text-xs leading-relaxed">
+                Symbols like <code className="font-mono text-xs bg-muted px-1 rounded">. * + ? [ ] ( ) &#123; &#125; ^ $ | \</code> have built-in syntactical behavior. To match a literal period or bracket, you must prefix it with a backslash (<code className="font-mono text-xs bg-muted px-1 rounded">\.</code> or <code className="font-mono text-xs bg-muted px-1 rounded">\[</code>).
+              </p>
+            </div>
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Catastrophic Backtracking</strong>
+              <p className="text-xs leading-relaxed">
+                Nested repetitions such as <code className="font-mono text-xs bg-muted px-1 rounded">(a+)+$</code> can trigger exponential evaluation times when given non-matching strings, freezing the JavaScript execution thread. Avoid nested quantifiers over overlapping token classes.
+              </p>
+            </div>
+            <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
+              <strong className="text-foreground text-xs uppercase tracking-wider">Multiline Anchor Behavior</strong>
+              <p className="text-xs leading-relaxed">
+                By default, <code className="font-mono text-xs bg-muted px-1 rounded">^</code> and <code className="font-mono text-xs bg-muted px-1 rounded">$</code> match only the absolute beginning and end of the full input. When testing multiline logs or documents, enable the <code className="font-mono text-xs bg-muted px-1 rounded">m</code> flag so anchors match each individual newline boundary.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 5: How It Works & Client-Side Privacy */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-3">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <ShieldCheck size={18} className="text-primary shrink-0" />
+            Client-Side Architecture and Privacy
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Quietbench Regex Tester executes entirely in your browser using standard JavaScript ECMAScript regular expressions. Neither your regular expression pattern nor the text in your test string area is transmitted over the internet or recorded to any database.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            This local execution model ensures complete privacy for sensitive application configurations, proprietary server logs, and private tokens. You can safely paste production snippets without third-party exposure.
+          </p>
+        </div>
+
+        {/* Section 6: Related Tools & In-Depth Guides */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-lg bg-muted/30 border flex flex-col gap-2">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <BookOpen size={16} className="text-primary" />
+              Related Regex Guides
+            </h3>
+            <ul className="text-xs space-y-2 text-muted-foreground">
+              <li>
+                <Link to="/regex-tester/cheat-sheet/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Regex Cheat Sheet: Character Classes &amp; Quantifiers <ArrowRight size={12} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/regex-tester/invalid-regular-expression/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Debugging "Invalid Regular Expression" Errors in JavaScript <ArrowRight size={12} />
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="p-4 rounded-lg bg-muted/30 border flex flex-col gap-2">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Layers size={16} className="text-primary" />
+              Complementary Developer Tools
+            </h3>
+            <ul className="text-xs space-y-2 text-muted-foreground">
+              <li>
+                <Link to="/json-formatter/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  JSON Formatter: Validate and Format JSON Payloads <ArrowRight size={12} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/cron-builder/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Cron Builder: Build and Validate Cron Schedules <ArrowRight size={12} />
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Section 7: Frequently Asked Questions */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-6">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <HelpCircle size={18} className="text-primary shrink-0" />
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-4 divide-y divide-border">
+            <div className="pt-3 first:pt-0">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                Which regular expression engine does this tester use?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                This tool uses your browser's native JavaScript RegExp engine (ECMAScript specification). It supports all standard modern features including Unicode property escapes, named and numbered capture groups, lookaheads, and lookbehinds. Patterns are evaluated identically to how RegExp runs in Node.js and modern web browsers.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                Why is only the first match highlighted in my test string?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                If only the first match is highlighted, the Global (g) flag is disabled. When g is unchecked, the regular expression engine stops immediately after finding the first match in your test string. Enable the g checkbox directly below the pattern input to find and highlight all matches throughout the text.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                Are my regex patterns and test strings sent to an external server?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                No. All regular expression compilation and string matching execute entirely client-side in your browser. Neither your regular expression pattern nor the text in the test string area is transmitted over the internet or saved to any external server.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                How does the tool handle infinite loops on zero-length matches?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                When testing patterns that can match zero characters (such as \b or a*), the tester automatically advances the engine's lastIndex pointer by one character whenever a zero-length match is detected. In addition, execution is capped at 1,000 matches to prevent runaway loops from freezing your browser tab.
+              </p>
+            </div>
+            <div className="pt-3">
+              <h3 className="font-semibold text-sm text-foreground mb-1.5">
+                What is the difference between the Multiline (m) and Dotall (s) flags?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                The Multiline (m) flag causes the ^ and $ boundary anchors to match the start and end of each individual line within a multiline string, rather than just the beginning and end of the entire input. The Dotall (s) flag causes the wildcard dot (.) character to match newline characters (\n and \r), which it normally skips.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Structured Schema: FAQPage + HowTo */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "Which regular expression engine does this tester use?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "This tool uses your browser's native JavaScript RegExp engine (ECMAScript specification). It supports all standard modern features including Unicode property escapes, named and numbered capture groups, lookaheads, and lookbehinds. Patterns are evaluated identically to how RegExp runs in Node.js and modern web browsers."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Why is only the first match highlighted in my test string?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "If only the first match is highlighted, the Global (g) flag is disabled. When g is unchecked, the regular expression engine stops immediately after finding the first match in your test string. Enable the g checkbox directly below the pattern input to find and highlight all matches throughout the text."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Are my regex patterns and test strings sent to an external server?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "No. All regular expression compilation and string matching execute entirely client-side in your browser. Neither your regular expression pattern nor the text in the test string area is transmitted over the internet or saved to any external server."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How does the tool handle infinite loops on zero-length matches?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "When testing patterns that can match zero characters (such as \\b or a*), the tester automatically advances the engine's lastIndex pointer by one character whenever a zero-length match is detected. In addition, execution is capped at 1,000 matches to prevent runaway loops from freezing your browser tab."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "What is the difference between the Multiline (m) and Dotall (s) flags?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "The Multiline (m) flag causes the ^ and $ boundary anchors to match the start and end of each individual line within a multiline string, rather than just the beginning and end of the entire input. The Dotall (s) flag causes the wildcard dot (.) character to match newline characters (\\n and \\r), which it normally skips."
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "HowTo",
+                "name": "How to Test Regular Expressions with Live Highlighting",
+                "description": "Step-by-step instructions to test, validate, and inspect JavaScript regular expressions and capture groups.",
+                "step": [
+                  {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Enter Pattern",
+                    "text": "Type or paste your pattern into the Regular Expression field between the delimiting slashes."
+                  },
+                  {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Configure Flags",
+                    "text": "Toggle flags like Global (g) to find all occurrences, Case Insensitive (i), or Multiline (m)."
+                  },
+                  {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Supply Test String",
+                    "text": "Paste your sample text into the Test String area. Matches highlight immediately with synchronized scrolling."
+                  },
+                  {
+                    "@type": "HowToStep",
+                    "position": 4,
+                    "name": "Inspect Results",
+                    "text": "Review match indices, full matched text, and separated capture groups in the Match Results panel."
+                  }
+                ]
+              }
+            ]
+          })
+        }}
+      />
     </div>
   );
 }

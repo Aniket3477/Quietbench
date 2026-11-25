@@ -1,4 +1,8 @@
-import { Mail, Send } from 'lucide-react';
+import { Mail } from 'lucide-react';
+
+// Replace this placeholder with the real contact address before deploying.
+// It is used both as the displayed text and in the mailto: link below.
+const CONTACT_EMAIL = 'aniketsaini9675@gmail.com';
 
 export function Contact() {
   return (
@@ -13,43 +17,30 @@ export function Contact() {
         </p>
       </div>
 
-      <div className="bg-card border rounded-lg p-6 shadow-sm">
-        <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="name">Name</label>
-            <input 
-              type="text" 
-              id="name"
-              className="w-full h-10 bg-background border rounded-md px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
-              placeholder="Your name"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="email">Email</label>
-            <input 
-              type="email" 
-              id="email"
-              className="w-full h-10 bg-background border rounded-md px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
-              placeholder="you@example.com"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="message">Message</label>
-            <textarea 
-              id="message"
-              className="w-full h-32 bg-background border rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none text-sm"
-              placeholder="How can we help?"
-            ></textarea>
-          </div>
-          <button 
-            type="submit"
-            className="h-10 px-6 bg-primary text-primary-foreground font-medium rounded-md flex items-center gap-2 hover:bg-primary/90 transition-colors"
+      <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+        <div>
+          <h2 className="text-lg font-semibold text-foreground mb-1">Email us</h2>
+          <p className="text-muted-foreground text-sm">
+            The fastest way to reach us is by email:
+          </p>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="text-primary hover:underline font-semibold text-sm break-all"
           >
-            <Send size={16} />
-            Send Message
-          </button>
-        </form>
+            {CONTACT_EMAIL}
+          </a>
+        </div>
+
+        <div>
+          <h2 className="text-lg font-semibold text-foreground mb-1">What to include</h2>
+          <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1">
+            <li>Bug reports: the page URL and the steps to reproduce the issue.</li>
+            <li>Tool suggestions: what you'd like Quietbench to do.</li>
+            <li>Privacy questions: see our <a href="/privacy-policy/" className="text-primary hover:underline">Privacy Policy</a> first — all tools run entirely in your browser.</li>
+          </ul>
+        </div>
       </div>
     </div>
   );
 }
+

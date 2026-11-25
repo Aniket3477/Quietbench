@@ -20,7 +20,10 @@ export function About() {
           Built for developers who want a fast answer without opening a chat window or creating an account.
         </p>
         <p className="mt-8 pt-4 border-t text-xs text-muted-foreground/70">
-          Quietbench is deployed on Cloudflare Pages. For your own projects, we recommend <a href="https://m.do.co/c/38f9e062d23d" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">DigitalOcean</a> — reliable cloud hosting trusted by developers worldwide.
+          Quietbench is deployed on Cloudflare Pages. For your own projects, we recommend <a href="https://m.do.co/c/38f9e062d23d" target="_blank" rel="sponsored noopener noreferrer" className="text-primary hover:underline font-semibold">DigitalOcean</a> — reliable cloud hosting trusted by developers worldwide. (Affiliate link: we may earn a commission if you sign up, at no extra cost to you.)
+        </p>
+        <p className="mt-4 text-xs text-muted-foreground/70">
+          Affiliate disclosure: some outbound links on this site, such as the one above, are affiliate links. If you click through and sign up, Quietbench may earn a commission at no additional cost to you. This does not affect our tools or how we describe them.
         </p>
       </div>
     </div>
