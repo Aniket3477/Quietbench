@@ -28,12 +28,9 @@ export function About() {
             About the Creator
           </h2>
           <div className="bg-muted/20 border rounded-lg p-5 flex flex-col gap-3">
-            <h3 className="text-base font-semibold text-foreground">Aniket — Founder &amp; Engineer</h3>
+            <h3 className="text-base font-semibold text-foreground">Aniket — Creator</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Quietbench was created and is actively maintained by <strong>Aniket</strong>, an engineer specializing in Cloud Infrastructure and Information Security. Having spent years designing distributed backend systems and securing production cloud workloads, I frequently experienced the frustration of using popular online developer tools that require sign-up, serve distracting advertisements, or silently send sensitive API payloads and configuration files to unknown third-party servers.
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Quietbench was built to be the antidote: a quiet, lightweight workbench that developers can keep open in a pinned browser tab, where tool inputs remain on their own device rather than being uploaded to our backend servers.
+              Quietbench is built and maintained by Aniket, a B.Tech Computer Science student specializing in Cloud Technology and Information Security. While working on cloud and DevOps projects, I kept pasting API payloads, configs and .env files into online tools and wondering where that data went. Quietbench is my attempt at a simpler option: tools that run in your browser, so what you paste is not uploaded to our servers.
             </p>
           </div>
         </section>
@@ -59,10 +56,13 @@ export function About() {
             <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-1.5">
               <strong className="text-foreground text-sm">Dark Patterns &amp; Clutter</strong>
               <p className="leading-relaxed">
-                Aggressive banner overlays, cookie consent walls, paywalls for simple features like file downloads, and account sign-up gates create friction when you simply need a quick, accurate answer.
+                Aggressive banner overlays, paywalls for simple features like file downloads, and account sign-up gates create friction when you simply need a quick, accurate answer.
               </p>
             </div>
           </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Quietbench is free to use and is supported by Google AdSense ads and occasional affiliate links.
+          </p>
         </section>
 
         <hr className="border-border" />
@@ -74,20 +74,14 @@ export function About() {
             Our Privacy &amp; Architectural Standard
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Quietbench guarantees a <strong>client-side execution model for tool inputs</strong>:
+            Quietbench is designed so that tool inputs are processed in your browser:
           </p>
           <ul className="text-xs text-muted-foreground space-y-2 list-disc pl-5">
             <li>
               <strong>Local Browser Execution:</strong> Text and data entered into our formatting, regex, cron, and YAML tools are processed in your browser and are not uploaded to or stored on our servers.
             </li>
             <li>
-              <strong>Tool Input Handling:</strong> Text and data entered into our tools are processed locally in your browser and are not uploaded to or stored on our servers.
-            </li>
-            <li>
               <strong>Direct HTTP Requests:</strong> When using the <Link to="/api-tester/" className="text-primary hover:underline font-medium">API Tester</Link>, requests are dispatched directly from your browser to your specified target endpoints without any intermediary proxy.
-            </li>
-            <li>
-              <strong>Offline Capable:</strong> Once cached by your browser, our core computation tools run completely offline without an active internet connection.
             </li>
           </ul>
         </section>
@@ -98,7 +92,7 @@ export function About() {
         <section className="flex flex-col gap-4">
           <h2 className="text-xl font-bold flex items-center gap-2 text-foreground font-sans">
             <Code2 className="text-primary" size={20} />
-            How Our Tools Are Built &amp; Tested
+            How Our Tools Are Built
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Accuracy and deterministic behavior are critical for developer tooling. Every utility on Quietbench is engineered against formal open standards:
@@ -140,7 +134,7 @@ export function About() {
             <a 
               href="https://m.do.co/c/38f9e062d23d" 
               target="_blank" 
-              rel="sponsored noopener noreferrer" 
+              rel="sponsored nofollow noopener noreferrer" 
               className="text-primary hover:underline font-semibold"
             >
               DigitalOcean

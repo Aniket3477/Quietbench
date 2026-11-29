@@ -12,7 +12,7 @@ export function Contact() {
           <span>Get In Touch</span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl text-foreground font-sans">
-          Contact Quietbench Support &amp; Feedback
+          Contact Quietbench
         </h1>
         <p className="text-lg text-muted-foreground mt-3 max-w-2xl leading-relaxed">
           Have feedback, found a parsing edge-case, or want to suggest a new client-side developer utility? We welcome direct feedback from developers.
@@ -33,7 +33,7 @@ export function Contact() {
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground bg-background px-3 py-2 rounded-md border shrink-0">
             <Clock size={15} className="text-primary" />
-            <span>Expected response: <strong>24–48 hours</strong></span>
+            <span>I usually reply within a few days.</span>
           </div>
         </div>
 
@@ -55,7 +55,7 @@ export function Contact() {
               Feature &amp; Tool Suggestions
             </strong>
             <p className="leading-relaxed">
-              Looking for a specific developer utility that operates strictly client-side without registration? Share your workflow bottleneck and how a browser-based tool could solve it.
+              Looking for a specific developer utility that runs in the browser without registration? Share your workflow bottleneck and how a browser-based tool could solve it.
             </p>
           </div>
 
@@ -65,7 +65,7 @@ export function Contact() {
               Security Vulnerability Disclosure
             </strong>
             <p className="leading-relaxed">
-              Quietbench runs client-side, but if you identify a security concern regarding our Content Security Policy, headers, or static bundle dependencies, report it directly for priority review within 24 hours.
+              Quietbench is a static site hosted on Cloudflare Pages. If you find a security concern regarding our Content Security Policy, headers, or static bundle dependencies, please report it by email and I will look into it as soon as I can.
             </p>
           </div>
 
