@@ -88,8 +88,9 @@ async function prerender() {
     const url = new URL(route, address).href;
 
     try {
-      // Navigate and wait for all network activity to settle
+      // Wait for lazy-loaded route content before capturing the HTML.
       await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+      await page.waitForSelector('main h1', { state: 'visible', timeout: 30000 });
 
       // Small extra wait for any requestAnimationFrame-based rendering
       await page.waitForTimeout(500);

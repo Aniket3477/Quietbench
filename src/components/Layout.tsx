@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
@@ -349,7 +349,9 @@ export function Layout() {
       <div className="flex flex-1 flex-col">
         <TopBar setMobileOpen={setMobileOpen} />
         <main className="flex-1 p-4 md:p-6 overflow-auto">
-          <Outlet />
+          <Suspense fallback={<div className="min-h-32" aria-busy="true" aria-label="Loading page" />}>
+            <Outlet />
+          </Suspense>
         </main>
         <footer className="border-t py-6 md:py-8 px-4 md:px-6">
           <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
