@@ -431,6 +431,11 @@ export function ContrastChecker() {
                   Regex Tester: Validate Hex Color Codes and CSS Strings
                 </Link>
               </li>
+              <li>
+                <Link to="/api-tester/" className="text-primary hover:underline font-medium">
+                  API Tester: Test Endpoints Serving Design Tokens &amp; Theme JSON
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

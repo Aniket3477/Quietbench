@@ -490,12 +490,22 @@ export function ApiTester() {
           <div className="p-4 rounded-lg bg-muted/30 border flex flex-col gap-2">
             <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <HelpCircle size={16} className="text-primary" />
-              Related Network Guides
+              Related Network &amp; API Guides
             </h3>
             <ul className="text-xs space-y-2 text-muted-foreground">
               <li>
                 <Link to="/api-tester/what-is-cors/" className="text-primary hover:underline font-medium flex items-center gap-1">
-                  Understanding CORS &amp; "Access-Control-Allow-Origin" Errors <ArrowRight size={12} />
+                  Understanding CORS &amp; &quot;Access-Control-Allow-Origin&quot; Errors <ArrowRight size={12} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/json-formatter/common-errors/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Common JSON Errors in API Responses &amp; How to Fix Them <ArrowRight size={12} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/env-to-yaml/secret-vs-configmap/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Kubernetes Secret vs. ConfigMap: Managing API Tokens Securely <ArrowRight size={12} />
                 </Link>
               </li>
             </ul>
@@ -514,6 +524,11 @@ export function ApiTester() {
               <li>
                 <Link to="/env-to-yaml/" className="text-primary hover:underline font-medium flex items-center gap-1">
                   .env to YAML: Manage API Secrets and Environment Variables <ArrowRight size={12} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/regex-tester/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  Regex Tester: Validate Response Body Matchers &amp; Patterns <ArrowRight size={12} />
                 </Link>
               </li>
             </ul>

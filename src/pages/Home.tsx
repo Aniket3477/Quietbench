@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ToolCard } from '../components/ToolCard';
-import { Braces, Regex, Clock, Contrast, Globe, FileCode, ShieldCheck, CheckCircle2, BookOpen, Layers, HelpCircle, ArrowRight, AlertTriangle } from 'lucide-react';
+import { Braces, Regex, Clock, Contrast, Globe, FileCode, ShieldCheck, CheckCircle2, BookOpen, Layers, HelpCircle, ArrowRight, AlertTriangle, Cpu, Lock } from 'lucide-react';
 
 const tools = [
   {
@@ -72,10 +72,10 @@ export function Home() {
             What Quietbench Is and Why We Built It
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Software development workflows are filled with small, repetitive utility tasks: formatting an unwieldy JSON payload, checking a regular expression capture group, constructing a cron schedule, verifying WCAG color contrast, testing an API endpoint, or splitting environment variables into Kubernetes manifests.
+            Software engineering workflows are filled with small, repetitive utility tasks: formatting an unwieldy JSON payload, checking a regular expression capture group, constructing a cron schedule, verifying WCAG color contrast, testing an API endpoint, or splitting environment variables into Kubernetes manifests.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Many popular online utilities require user registrations, restrict basic features behind paywalls, or transmit your proprietary data to backend servers for processing. Quietbench was built on a different principle: <strong>100% client-side execution</strong>. Every tool in our suite runs locally in your web browser using modern web standards. Your configuration strings, sensitive API payloads, and internal credentials never leave your machine.
+            Many traditional online developer utilities require intrusive user registrations, lock essential productivity features behind subscriptions, or quietly transmit your proprietary payloads to third-party tracking servers. Quietbench was built on an uncompromising architectural standard: <strong>100% client-side computation</strong>. Every utility in our suite executes locally within your browser sandbox using modern Web APIs. Your configuration strings, internal API tokens, and customer records never leave your local machine.
           </p>
         </div>
 
@@ -150,6 +150,33 @@ export function Home() {
                 Build 5-field cron strings for GitHub Actions or Linux crontabs with the <Link to="/cron-builder/" className="text-primary hover:underline font-medium">Cron Builder</Link>. Verify upcoming runtimes, and use the <Link to="/regex-tester/" className="text-primary hover:underline font-medium">Regex Tester</Link> to build log-parsing filters for scheduled batch jobs.
               </p>
             </div>
+
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                4. Accessible Design &amp; Token Harmonization
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Ensure design systems meet legal WCAG 2.1 standards using our <Link to="/contrast-checker/" className="text-primary hover:underline font-medium">Contrast Checker</Link>. Evaluate AA and AAA thresholds for light and dark palettes, auto-adjust failing ratios, and export clean color tokens directly to CSS or Tailwind configuration files.
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                5. Cross-Origin Troubleshooting &amp; Prototyping
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Isolate complex web application bugs when connecting single-page frontends to external APIs. Use our comprehensive guides to diagnose <Link to="/api-tester/what-is-cors/" className="text-primary hover:underline font-medium">CORS header mismatches</Link> and verify response bodies without leaving your browser environment.
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <h3 className="font-semibold text-sm text-foreground">
+                6. Secure Cloud Infrastructure Deployment
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Convert local environment variables into battle-tested infrastructure manifests. Review our guides on <Link to="/env-to-yaml/secret-vs-configmap/" className="text-primary hover:underline font-medium">Secret vs. ConfigMap Architecture</Link> and <Link to="/env-to-yaml/docker-compose-env-file-vs-environment/" className="text-primary hover:underline font-medium">Docker Compose Variable Precedence</Link> to prevent deployment misconfigurations.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -197,7 +224,7 @@ export function Home() {
             Quietbench does not operate a database of user submissions. All formatting, regex evaluation, cron parsing, and color calculations occur on your local device. In the API Tester, HTTP requests are dispatched directly from your browser to your specified target endpoints without intermediate proxy servers.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Non-sensitive user preferences (such as light/dark mode and your last 20 API requests) are stored exclusively in your browser's <code className="font-mono text-xs bg-muted px-1 rounded">localStorage</code> and can be cleared at any time via your browser settings.
+            Non-sensitive user preferences (such as light/dark mode and your last 20 API requests) are stored exclusively in your browser&apos;s <code className="font-mono text-xs bg-muted px-1 rounded">localStorage</code> and can be cleared at any time via your browser settings.
           </p>
         </div>
 
@@ -217,7 +244,7 @@ export function Home() {
               <strong className="text-foreground text-sm">JSON Guides</strong>
               <Link to="/json-formatter/common-errors/" className="text-primary hover:underline font-medium">Common JSON Errors &amp; Fixes</Link>
               <Link to="/json-formatter/trailing-comma-not-allowed/" className="text-primary hover:underline font-medium">Trailing Comma Rules in JSON</Link>
-              <Link to="/json-formatter/json-object-must-be-str/" className="text-primary hover:underline font-medium">Fixing "JSON object must be str"</Link>
+              <Link to="/json-formatter/json-object-must-be-str/" className="text-primary hover:underline font-medium">Fixing &quot;JSON object must be str&quot;</Link>
             </div>
             <div className="p-3 border rounded-md bg-muted/20 flex flex-col gap-1">
               <strong className="text-foreground text-sm">Regex &amp; Cron Guides</strong>
@@ -271,7 +298,7 @@ export function Home() {
                 What data does Quietbench store in my browser?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Quietbench stores only two preference keys in your browser's localStorage: your theme preference ("dark" or "light") and your last 20 API Tester requests (method and URL only). This data never leaves your device and can be cleared at any time.
+                Quietbench stores only two preference keys in your browser&apos;s localStorage: your theme preference (&quot;dark&quot; or &quot;light&quot;) and your last 20 API Tester requests (method and URL only). This data never leaves your device and can be cleared at any time.
               </p>
             </div>
             <div className="pt-3">
@@ -287,7 +314,7 @@ export function Home() {
                 How do client-side developer tools differ from cloud-based tools?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Cloud-based tools send your inputs to a remote server for processing and return the output. Client-side tools use your browser's native JavaScript virtual machine to process inputs locally, eliminating network latency and preventing data exposure.
+                Cloud-based tools send your inputs to a remote server for processing and return the output. Client-side tools use your browser&apos;s native JavaScript virtual machine to process inputs locally, eliminating network latency and preventing data exposure.
               </p>
             </div>
           </div>

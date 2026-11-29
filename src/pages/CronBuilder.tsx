@@ -390,6 +390,44 @@ export function CronBuilder() {
             </div>
           </div>
         </div>
+
+        {/* Section 8: Related Tools & In-Depth Guides */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <BookOpen size={18} className="text-primary shrink-0" />
+            Related Developer Tools &amp; Cron Guides
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-2">
+              <strong className="text-foreground text-sm">Related Developer Tools</strong>
+              <div className="flex flex-col gap-1.5">
+                <Link to="/regex-tester/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Regex Tester — Test and validate log parsing patterns
+                </Link>
+                <Link to="/env-to-yaml/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> .env to YAML — Convert variables for Docker &amp; K8s CronJobs
+                </Link>
+                <Link to="/json-formatter/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> JSON Formatter — Format and validate scheduled event payloads
+                </Link>
+              </div>
+            </div>
+            <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-2">
+              <strong className="text-foreground text-sm">Cron &amp; Scheduling Guides</strong>
+              <div className="flex flex-col gap-1.5">
+                <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Cron Schedule Syntax Explained (5-Field POSIX)
+                </Link>
+                <Link to="/cron-builder/every-5-minutes/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> How to Schedule Every 5 Minutes in Cron
+                </Link>
+                <Link to="/cron-builder/cron-job-not-running/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Cron Job Not Running: 7 Common Fixes
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Structured Schema: FAQPage + HowTo */}

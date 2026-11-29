@@ -539,6 +539,44 @@ export function RegexTester() {
             </div>
           </div>
         </div>
+
+        {/* Section 8: Related Tools & In-Depth Guides */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <BookOpen size={18} className="text-primary shrink-0" />
+            Related Developer Tools &amp; Regex Guides
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-2">
+              <strong className="text-foreground text-sm">Related Developer Tools</strong>
+              <div className="flex flex-col gap-1.5">
+                <Link to="/cron-builder/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Cron Builder — Schedule visualizer &amp; POSIX parser
+                </Link>
+                <Link to="/json-formatter/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> JSON Formatter — Format and validate structured JSON
+                </Link>
+                <Link to="/contrast-checker/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Contrast Checker — Test WCAG color contrast ratios
+                </Link>
+              </div>
+            </div>
+            <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-2">
+              <strong className="text-foreground text-sm">Regex &amp; Parsing Guides</strong>
+              <div className="flex flex-col gap-1.5">
+                <Link to="/regex-tester/cheat-sheet/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Regex Syntax Cheat Sheet &amp; Common Patterns
+                </Link>
+                <Link to="/regex-tester/invalid-regular-expression/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Fixing &quot;Invalid Regular Expression&quot; Errors
+                </Link>
+                <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Cron Schedule Syntax Explained
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Structured Schema: FAQPage + HowTo */}

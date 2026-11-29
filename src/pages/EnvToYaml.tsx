@@ -13,6 +13,8 @@ import {
   GitBranch,
   Box,
   ListOrdered,
+  BookOpen,
+  ArrowRight,
 } from 'lucide-react';
 import { CopyButton } from '../components/CopyButton';
 import {
@@ -592,6 +594,44 @@ export function EnvToYaml() {
               <p className="text-xs text-muted-foreground leading-relaxed">
                 It handles common formats — quoted values, inline comments, empty values — but it isn't a strict linter. If a line looks malformed, it's best to double-check the parsed output in the Detected Keys panel before copying.
               </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 8: Related Tools & In-Depth Guides */}
+        <div className="bg-card border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-lg font-bold font-sans text-foreground flex items-center gap-2">
+            <BookOpen size={18} className="text-primary shrink-0" />
+            Related Developer Tools &amp; Infrastructure Guides
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-2">
+              <strong className="text-foreground text-sm">Related Developer Tools</strong>
+              <div className="flex flex-col gap-1.5">
+                <Link to="/api-tester/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> API Tester — Send HTTP requests &amp; test microservice endpoints
+                </Link>
+                <Link to="/json-formatter/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> JSON Formatter — Format and validate JSON payload structures
+                </Link>
+                <Link to="/cron-builder/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Cron Builder — Build schedules for Kubernetes CronJob manifests
+                </Link>
+              </div>
+            </div>
+            <div className="p-4 border rounded-md bg-muted/20 flex flex-col gap-2">
+              <strong className="text-foreground text-sm">DevOps &amp; Config Guides</strong>
+              <div className="flex flex-col gap-1.5">
+                <Link to="/env-to-yaml/secret-vs-configmap/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Kubernetes Secret vs. ConfigMap: When to Use Which
+                </Link>
+                <Link to="/env-to-yaml/docker-compose-env-file-vs-environment/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Docker Compose env_file vs. environment Directives
+                </Link>
+                <Link to="/cron-builder/syntax-explained/" className="text-primary hover:underline font-medium flex items-center gap-1">
+                  <ArrowRight size={12} /> Cron Schedule Syntax Explained (POSIX 5-Field)
+                </Link>
+              </div>
             </div>
           </div>
         </div>
