@@ -328,7 +328,7 @@ data:
             Convert your .env into Kubernetes YAML manifests in seconds
           </h3>
           <p className="text-muted-foreground text-sm mt-1">
-            Automatic secret detection, base64 encoding, and Docker Compose generation — 100% private in your browser.
+            Automatic secret detection, base64 encoding, and Docker Compose generation. Tool input is processed in your browser and is not uploaded to or stored on our servers.
           </p>
         </div>
         <Link

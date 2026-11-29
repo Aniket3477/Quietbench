@@ -11,10 +11,10 @@ export function About() {
           <span>About Quietbench</span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl text-foreground font-sans">
-          Fast, Client-Side Developer Utilities Without Tracking
+          Fast, Client-Side Developer Utilities in Your Browser
         </h1>
         <p className="text-lg text-muted-foreground mt-3 max-w-3xl leading-relaxed">
-          Quietbench is an independent collection of web-based developer tools designed to do one thing well: provide instant, reliable answers to common software engineering tasks without logging, storing, or transmitting your data.
+          Quietbench is an independent collection of web-based developer tools designed to do one thing well: provide instant, reliable answers to common software engineering tasks. Tool input is processed locally in your browser and is not uploaded to our servers.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ export function About() {
               Quietbench was created and is actively maintained by <strong>Aniket</strong>, an engineer specializing in Cloud Infrastructure and Information Security. Having spent years designing distributed backend systems and securing production cloud workloads, I frequently experienced the frustration of using popular online developer tools that require sign-up, serve distracting advertisements, or silently send sensitive API payloads and configuration files to unknown third-party servers.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Quietbench was built to be the antidote: a quiet, lightweight workbench that developers can keep open in a pinned browser tab, completely confident that their data never touches a remote backend.
+              Quietbench was built to be the antidote: a quiet, lightweight workbench that developers can keep open in a pinned browser tab, where tool inputs remain on their own device rather than being uploaded to our backend servers.
             </p>
           </div>
         </section>
@@ -74,14 +74,14 @@ export function About() {
             Our Privacy &amp; Architectural Standard
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Quietbench guarantees a <strong>100% client-side execution model</strong>:
+            Quietbench guarantees a <strong>client-side execution model for tool inputs</strong>:
           </p>
           <ul className="text-xs text-muted-foreground space-y-2 list-disc pl-5">
             <li>
-              <strong>Zero Server Ingestion:</strong> All text formatting, regex evaluation, cron compilation, and YAML parsing run strictly in your web browser&apos;s native JavaScript engine.
+              <strong>Local Browser Execution:</strong> Text and data entered into our formatting, regex, cron, and YAML tools are processed in your browser and are not uploaded to or stored on our servers.
             </li>
             <li>
-              <strong>No Payload Telemetry:</strong> We do not track, log, or store your inputs, code snippets, or configuration values.
+              <strong>Tool Input Handling:</strong> Text and data entered into our tools are processed locally in your browser and are not uploaded to or stored on our servers.
             </li>
             <li>
               <strong>Direct HTTP Requests:</strong> When using the <Link to="/api-tester/" className="text-primary hover:underline font-medium">API Tester</Link>, requests are dispatched directly from your browser to your specified target endpoints without any intermediary proxy.

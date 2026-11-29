@@ -443,10 +443,10 @@ export function RegexTester() {
             Client-Side Architecture and Privacy
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Quietbench Regex Tester executes entirely in your browser using standard JavaScript ECMAScript regular expressions. Neither your regular expression pattern nor the text in your test string area is transmitted over the internet or recorded to any database.
+            Regex matching and highlighting run in your browser using JavaScript regular expressions. The pattern and test string you enter are processed locally and are not uploaded to or stored on our servers.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            This local execution model ensures complete privacy for sensitive application configurations, proprietary server logs, and private tokens. You can safely paste production snippets without third-party exposure.
+            Avoid entering secrets into any online service unless you understand how it handles data. For details about Quietbench hosting and third-party services, see our <Link to="/privacy-policy/" className="text-primary hover:underline font-medium">Privacy Policy</Link>.
           </p>
         </div>
 

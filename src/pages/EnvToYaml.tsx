@@ -111,7 +111,7 @@ export function EnvToYaml() {
       <div className="flex items-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-xs text-muted-foreground shadow-sm">
         <Lock size={14} className="text-primary shrink-0" />
         <span>
-          <strong className="text-foreground">Privacy Note:</strong> Processed entirely in your browser — nothing is uploaded or transmitted over the network.
+          <strong className="text-foreground">Privacy Note:</strong> The .env content you enter is processed locally in your browser and is not uploaded to or stored on our servers.
         </span>
       </div>
 
@@ -761,4 +761,3 @@ export function EnvToYaml() {
     </div>
   );
 }
-

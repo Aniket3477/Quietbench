@@ -23,14 +23,14 @@ export function Layout() {
       '/regex-tester/cheat-sheet': 'Regular Expression Regex Cheat Sheet & Patterns | Guide',
       '/regex-tester/invalid-regular-expression': 'Fix Invalid Regular Expression Syntax Errors | Quietbench',
       '/cron-builder': 'Cron Schedule Expression Builder & Crontab Generator',
-      '/cron-builder/syntax-explained': 'Crontab Syntax Explained: 5-Field & 6-Field Guide',
+      '/cron-builder/syntax-explained': 'Crontab Syntax Explained: 5-Field & 6-Field Format Guide',
       '/cron-builder/every-5-minutes': 'Cron Expression for Every 5 Minutes & Intervals | Guide',
       '/cron-builder/cron-job-not-running': 'Cron Job Not Running: Diagnostic & Debugging Checklist',
       '/contrast-checker': 'WCAG Color Contrast Checker Online - AA & AAA | Free',
       '/contrast-checker/aa-vs-aaa': 'WCAG AA vs AAA Color Contrast: Standards & Differences',
       '/contrast-checker/wcag-contrast-ratio-formula': 'WCAG Contrast Ratio Formula & Relative Luminance Math',
       '/contrast-checker/failed-contrast-fix': 'How to Fix Failed Color Contrast Checks: WCAG Guide',
-      '/api-tester': 'Online HTTP API Tester - Test REST Endpoints in Browser',
+      '/api-tester': 'Online HTTP API Tester: Send Requests Directly | Free',
       '/api-tester/what-is-cors': 'Fix No Access-Control-Allow-Origin CORS Error | Guide',
       '/env-to-yaml': '.env to Docker Compose & Kubernetes YAML Converter',
       '/env-to-yaml/secret-vs-configmap': 'Kubernetes Secret vs ConfigMap: Architecture & Security',
@@ -38,20 +38,20 @@ export function Layout() {
       '/guides': 'Developer Reference Guides & Tutorials | Quietbench',
       '/about': 'About Quietbench: Privacy-First Client-Side Utilities',
       '/contact': 'Contact Quietbench: Feedback, Bug Reports & Support',
-      '/privacy-policy': 'Quietbench Privacy Policy: Zero Server-Side Logging',
-      '/terms': 'Terms of Service & Usage Conditions | Quietbench',
+      '/privacy-policy': 'Quietbench Privacy Policy: How Your Data Is Handled',
+      '/terms': 'Terms of Service & Usage Conditions for Quietbench',
     };
     const isKnownRoute = Boolean(titles[pathname]);
     const title = titles[pathname] || '404: Page Not Found — Quietbench';
     document.title = title;
 
     const descriptions: Record<string, string> = {
-      '/': 'Fast, private developer tools: JSON formatter, regex tester, cron builder, WCAG contrast checker, and API tester. Zero data logging, runs in browser.',
+      '/': 'Free browser-based developer tools. Tool inputs are processed locally and not uploaded to our servers; API Tester requests go directly to chosen endpoints.',
       '/json-formatter': 'Format, validate, and minify JSON data instantly in your browser. Features tree view, syntax error detection, and indentation control without server uploads.',
       '/regex-tester': 'Test regular expressions with real-time match highlighting, capture group inspection, and pattern breakdowns. Fast, client-side regex debugger in browser.',
       '/cron-builder': 'Build, validate, and parse cron schedule expressions visually. Preview the next 5 upcoming execution times in your browser. Free crontab generator online.',
       '/contrast-checker': 'Check color contrast ratios against WCAG 2.1 Level AA and AAA standards. Test text and UI components with live previews and auto-suggested passing colors.',
-      '/api-tester': 'Send HTTP requests (GET, POST, PUT, DELETE) directly from your browser. Inspect response headers, status codes, and JSON bodies with zero proxy logging.',
+      '/api-tester': 'Send HTTP requests directly from your browser to the endpoints you enter. Review status, headers, and response data; each request goes to that endpoint.',
       '/env-to-yaml': 'Convert .env files to Docker Compose and Kubernetes ConfigMap or Secret YAML manifests. Features automated sensitive key detection and browser-side base64.',
       '/json-formatter/common-errors': 'Diagnose and fix common JSON syntax errors: unquoted keys, single quotes, trailing commas, and formatting bugs across Python, Node.js, and web browsers.',
       '/json-formatter/json-object-must-be-str': 'Fix Python\'s TypeError: the JSON object must be str, bytes or bytearray, not dict. Covers json.loads() vs json.load() and request parsing with code fixes.',
@@ -68,9 +68,9 @@ export function Layout() {
       '/env-to-yaml/secret-vs-configmap': 'Understand the key differences between Kubernetes ConfigMaps and Secrets. Compare base64 storage, RBAC protection, encryption at rest, and practical usage.',
       '/env-to-yaml/docker-compose-env-file-vs-environment': 'Learn the differences between Docker Compose env_file and environment directives. Understand variable interpolation, runtime precedence, and syntax rules.',
       '/guides': 'Comprehensive technical guides and tutorials for developers. Practical breakdowns of JSON syntax, regular expressions, crontab schedules, and WCAG standards.',
-      '/about': 'Learn about Quietbench and its mission to provide zero-telemetry, client-side developer tools. Built for speed, privacy, and zero data collection in browser.',
+      '/about': 'Learn about Quietbench and our browser-based developer tools. Built for fast everyday workflows where tool input is processed locally on your own device.',
       '/contact': 'Get in touch with the creator of Quietbench. Submit bug reports, feature requests, and feedback for our client-side browser developer tools.',
-      '/privacy-policy': 'Quietbench is a local-first, client-side developer toolbox. We do not store, process, or transmit your input data to any server. Read our privacy policy.',
+      '/privacy-policy': 'Learn how Quietbench handles tool inputs, browser storage, Google AdSense cookies, and Cloudflare Pages hosting logs in this privacy policy.',
       '/terms': 'Terms of Service for Quietbench. Understand terms of use, licensing, and limitations for our free, browser-based client-side developer utilities.',
     };
 
@@ -353,7 +353,7 @@ export function Layout() {
         </main>
         <footer className="border-t py-6 md:py-8 px-4 md:px-6">
           <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-            <p>© {new Date().getFullYear()} Quietbench. Runs entirely in your browser.</p>
+            <p>© 2026 Quietbench. Tool inputs are processed in your browser.</p>
             <div className="flex gap-4">
               <Link to="/guides/" className="hover:text-primary transition-colors">Guides</Link>
               <Link to="/about/" className="hover:text-primary transition-colors">About</Link>

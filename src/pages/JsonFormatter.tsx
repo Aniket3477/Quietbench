@@ -82,7 +82,7 @@ export function JsonFormatter() {
       <div className="flex-none">
         <h1 className="text-2xl font-bold font-sans">JSON Formatter &amp; Validator</h1>
         <p className="text-muted-foreground mt-1 text-sm">
-          Format, validate, and minify your JSON data in real-time. Completely client-side — your data never leaves your browser.
+          Format, validate, and minify your JSON data in real-time. Processed locally in your browser — your input is not uploaded to our servers.
         </p>
       </div>
 
@@ -372,7 +372,7 @@ export function JsonFormatter() {
             <div className="pt-4 first:pt-0">
               <h3 className="text-sm font-semibold text-foreground mb-1.5">Is it safe to paste sensitive JSON data into this tool?</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Yes, it is completely safe. The Quietbench JSON Formatter runs entirely client-side in your browser. All parsing, validation, and minification occur locally, meaning your data never leaves your device and is never sent over the network or stored on any server.
+                The JSON text you enter is processed locally in your browser and is not uploaded to or stored on our servers.
               </p>
             </div>
             <div className="pt-4">
@@ -400,9 +400,9 @@ export function JsonFormatter() {
               </p>
             </div>
             <div className="pt-4">
-              <h3 className="text-sm font-semibold text-foreground mb-1.5">Does Quietbench send telemetry or log user input?</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-1.5">Does Quietbench store or log the JSON I enter?</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                No. Quietbench operates with zero telemetry, zero analytics trackers, and zero server logging of your input text. You can even run this utility offline once the static bundle is loaded into your browser cache.
+                The JSON text you enter is processed locally in your browser and is not uploaded to or stored on our servers. Cloudflare Pages may process standard hosting request logs, and Google AdSense may use cookies as described in our Privacy Policy.
               </p>
             </div>
           </div>
@@ -461,7 +461,7 @@ export function JsonFormatter() {
                 "name": "Is it safe to paste sensitive JSON data into this tool?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, it is completely safe. The Quietbench JSON Formatter runs entirely client-side in your browser. All parsing, validation, and minification occur locally, meaning your data never leaves your device and is never sent over the network or stored on any server."
+                  "text": "The JSON text you enter is processed locally in your browser and is not uploaded to or stored on our servers."
                 }
               },
               {
@@ -477,7 +477,7 @@ export function JsonFormatter() {
                 "name": "Why does JSON reject single quotes and trailing commas?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "JSON was standardized under RFC 8259 as a universal language-independent data interchange format. To prevent parser ambiguities across different programming languages, the specification strictly requires double quotes for keys and string values, and explicitly forbids trailing commas."
+                  "text": "JSON was standardized under RFC 8259 as a universal language-independent data interchange format. To prevent parser ambiguities across different programming languages (such as C++, Java, and Python), the specification strictly requires double quotes for keys and string values, and explicitly forbids trailing commas."
                 }
               },
               {
@@ -498,10 +498,10 @@ export function JsonFormatter() {
               },
               {
                 "@type": "Question",
-                "name": "Does Quietbench send telemetry or log user input?",
+                "name": "Does Quietbench store or log the JSON I enter?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Quietbench operates with zero telemetry, zero analytics trackers, and zero server logging of your input text. You can even run this utility offline once the static bundle is loaded into your browser cache."
+                  "text": "The JSON text you enter is processed locally in your browser and is not uploaded to or stored on our servers. Cloudflare Pages may process standard hosting request logs, and Google AdSense may use cookies as described in our Privacy Policy."
                 }
               }
             ]

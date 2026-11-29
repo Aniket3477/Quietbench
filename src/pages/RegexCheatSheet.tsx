@@ -246,7 +246,7 @@ export function RegexCheatSheet() {
                 Are regular expressions processed client-side in Quietbench?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Yes. In Quietbench, regex evaluation and match highlighting are executed entirely inside your browser using the native JavaScript <code className="bg-muted px-1 rounded font-mono">RegExp</code> engine. Your input text and patterns are never uploaded to any server.
+                Yes. In Quietbench, regex evaluation and match highlighting are executed entirely inside your browser using JavaScript&apos;s native <code className="bg-muted px-1 rounded font-mono">RegExp</code> engine. Your regular expressions and test strings are processed locally on your device and are not uploaded to our servers.
               </p>
             </div>
           </div>
@@ -337,7 +337,7 @@ export function RegexCheatSheet() {
                 "name": "Why is regex validation alone not sufficient for email verification?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "While a regular expression verifies that an email address follows RFC syntax rules, it cannot verify whether the domain has valid MX DNS records or if the mailbox actually exists. True verification requires sending a confirmation email containing a signed token."
+                  "text": "While a regular expression verifies that an email address follows RFC syntax rules, it cannot verify whether the domain has valid MX (Mail Exchange) DNS records or if the mailbox actually exists. True verification requires sending a confirmation email containing a signed token."
                 }
               },
               {
@@ -345,7 +345,7 @@ export function RegexCheatSheet() {
                 "name": "What is catastrophic backtracking and how can I avoid it?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Catastrophic backtracking happens when a regex engine evaluates ambiguous nested repetitions. When presented with non-matching text, the engine tests every permutation exponentially. Avoid nesting quantifiers and use atomic grouping where supported."
+                  "text": "Catastrophic backtracking happens when a regex engine evaluates ambiguous nested repetitions (e.g. (x+x+)+y). When presented with a string of 'x's without a 'y', the engine tests every permutation exponentially ($O(2^n)$). Avoid nesting quantifiers and use atomic grouping or possessive quantifiers where supported."
                 }
               },
               {
@@ -353,7 +353,7 @@ export function RegexCheatSheet() {
                 "name": "What is the difference between greedy and lazy quantifiers?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A greedy quantifier matches as many characters as possible before backtracking. A lazy quantifier matches as few characters as possible to satisfy the expression."
+                  "text": "A greedy quantifier (*, +) matches as many characters as possible before backtracking. A lazy quantifier (*?, +?) matches as few characters as possible to satisfy the expression."
                 }
               },
               {
@@ -361,7 +361,7 @@ export function RegexCheatSheet() {
                 "name": "When should I use positive lookaheads in regular expressions?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Positive lookaheads assert that a condition is met ahead without consuming characters. They are ideal for password complexity checks where multiple independent rules must be satisfied anywhere in the string."
+                  "text": "Positive lookaheads (?=...) assert that a condition is met ahead without consuming characters. They are ideal for password complexity checks where multiple independent rules (e.g. uppercase, number, symbol) must be satisfied anywhere in the string."
                 }
               },
               {
@@ -369,7 +369,7 @@ export function RegexCheatSheet() {
                 "name": "Are regular expressions processed client-side in Quietbench?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. In Quietbench, regex evaluation and match highlighting are executed entirely inside your browser using the native JavaScript RegExp engine. Your input text and patterns are never uploaded to any server."
+                  "text": "Yes. In Quietbench, regex evaluation and match highlighting are executed entirely inside your browser using JavaScript's native RegExp engine. Your regular expressions and test strings are processed locally on your device and are not uploaded to our servers."
                 }
               }
             ]

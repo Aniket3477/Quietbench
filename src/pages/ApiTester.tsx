@@ -478,10 +478,10 @@ export function ApiTester() {
             Client-Side Architecture and Privacy
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Quietbench API Request Tester runs 100% locally in your web browser. When you click Send, your browser makes a direct network connection from your machine to the destination server.
+            The API Tester interface and request setup run in your browser. When you click Send, your browser sends an HTTP request directly to the endpoint you entered.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            We operate no backend proxy server, do not log your requests, and cannot view your API keys, bearer tokens, or response payloads. Your recent request history is stored exclusively in your browser's <code className="font-mono text-xs bg-muted px-1 rounded">localStorage</code> under the key <code className="font-mono text-xs bg-muted px-1 rounded">apiHistory</code> and can be cleared at any time.
+            The request does not pass through a Quietbench proxy. The endpoint receives the request, including any headers or body you provide, and its operator may process or log it under its own practices. Your recent history is stored in this browser's <code className="font-mono text-xs bg-muted px-1 rounded">localStorage</code> under <code className="font-mono text-xs bg-muted px-1 rounded">apiHistory</code>.
           </p>
         </div>
 
@@ -555,7 +555,7 @@ export function ApiTester() {
                 Does Quietbench route my API requests through a proxy server?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                No. All requests are sent directly from your browser to the entered endpoint using standard JavaScript fetch(). No intermediate servers are used, meaning your API tokens, payloads, and response data remain strictly between you and your API provider.
+                No. The API Tester uses your browser's standard JavaScript fetch() to send each request directly to the endpoint you enter; it does not route requests through a Quietbench proxy. The endpoint receives the request and its operator may process or log it.
               </p>
             </div>
             <div className="pt-3">
@@ -563,7 +563,7 @@ export function ApiTester() {
                 How many requests are saved in the History panel?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                The History panel stores your last 20 requests (HTTP method and URL only). This history is saved locally in your browser's localStorage under the key apiHistory. It never leaves your machine and can be cleared by deleting your browser site data.
+                The History panel stores up to 20 request records (HTTP method, URL, a generated ID, and timestamp) in this browser's localStorage under the key apiHistory. Clear it by deleting the site's localStorage or browser site data.
               </p>
             </div>
             <div className="pt-3">
@@ -609,7 +609,7 @@ export function ApiTester() {
                     "name": "Does Quietbench route my API requests through a proxy server?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "No. All requests are sent directly from your browser to the entered endpoint using standard JavaScript fetch(). No intermediate servers are used, meaning your API tokens, payloads, and response data remain strictly between you and your API provider."
+                      "text": "No. The API Tester uses your browser's standard JavaScript fetch() to send each request directly to the endpoint you enter; it does not route requests through a Quietbench proxy. The endpoint receives the request and its operator may process or log it."
                     }
                   },
                   {
@@ -617,7 +617,7 @@ export function ApiTester() {
                     "name": "How many requests are saved in the History panel?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "The History panel stores your last 20 requests (HTTP method and URL only). This history is saved locally in your browser's localStorage under the key apiHistory. It never leaves your machine and can be cleared by deleting your browser site data."
+                      "text": "The History panel stores up to 20 request records (HTTP method, URL, a generated ID, and timestamp) in this browser's localStorage under the key apiHistory. Clear it by deleting the site's localStorage or browser site data."
                     }
                   },
                   {

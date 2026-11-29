@@ -113,7 +113,7 @@ export function ApiTesterCors() {
             Why Our API Tester Shows a Warning
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            Unlike server-side tools like Postman, <strong>Quietbench's API Tester runs 100% in your local browser client-side</strong>. This guarantees your sensitive request data is never sent to a third-party server. However, it also means your browser's standard CORS restrictions apply. If you attempt to query a server that does not return CORS header credentials, the browser blocks the response. To bypass this for testing, enable CORS headers on your server or test using a browser extension that temporarily disables CORS checks.
+            Quietbench&apos;s API Tester runs in your browser and sends requests directly to the endpoint you specify. That endpoint receives the request and may process or log it under its own practices. Browser CORS restrictions still apply: if the endpoint does not return suitable CORS headers, your browser blocks the page from reading its response. Configure CORS on a server you control rather than disabling browser security.
           </p>
         </section>
 

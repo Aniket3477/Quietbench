@@ -75,7 +75,7 @@ export function Contact() {
               Privacy Inquiries
             </strong>
             <p className="leading-relaxed">
-              Have questions regarding how our client-side sandbox isolates your data? Review our{' '}
+              Have questions about how tool inputs are handled locally in your browser? Review our{' '}
               <Link to="/privacy-policy/" className="text-primary hover:underline font-semibold">
                 Privacy Policy
               </Link>{' '}

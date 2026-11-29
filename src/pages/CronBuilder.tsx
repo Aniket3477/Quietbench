@@ -385,7 +385,7 @@ export function CronBuilder() {
                 Are my scheduled expressions transmitted or saved?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                No. All schedule parsing and date projections execute client-side in your browser. Your expressions are never transmitted across the network, stored in cookies, or saved on any remote server.
+                All schedule parsing and date projections execute client-side in your browser. The cron expressions you enter are processed locally on your device and are not uploaded to or stored on our servers.
               </p>
             </div>
           </div>
@@ -477,7 +477,7 @@ export function CronBuilder() {
                     "name": "Are my scheduled expressions transmitted or saved?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "No. All schedule parsing and date projections execute client-side in your browser. Your expressions are never transmitted across the network, stored in cookies, or saved on any remote server."
+                      "text": "All schedule parsing and date projections execute client-side in your browser. The cron expressions you enter are processed locally on your device and are not uploaded to or stored on our servers."
                     }
                   }
                 ]

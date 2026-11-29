@@ -47,7 +47,7 @@ export function Home() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight mb-3">Free Developer Utilities</h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
-          Free developer tools, no signup required. Fast, client-side utilities that run instantly in your browser without sending data to a server.
+          Free developer tools, no signup required. Fast, client-side utilities that process your input directly in your browser without uploading it to our servers.
         </p>
       </div>
       
@@ -75,7 +75,7 @@ export function Home() {
             Software engineering workflows are filled with small, repetitive utility tasks: formatting an unwieldy JSON payload, checking a regular expression capture group, constructing a cron schedule, verifying WCAG color contrast, testing an API endpoint, or splitting environment variables into Kubernetes manifests.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Many traditional online developer utilities require intrusive user registrations, lock essential productivity features behind subscriptions, or quietly transmit your proprietary payloads to third-party tracking servers. Quietbench was built on an uncompromising architectural standard: <strong>100% client-side computation</strong>. Every utility in our suite executes locally within your browser sandbox using modern Web APIs. Your configuration strings, internal API tokens, and customer records never leave your local machine.
+            Many traditional online developer utilities require intrusive user registrations, lock essential productivity features behind subscriptions, or send your proprietary payloads to remote processing services. Quietbench was built around <strong>client-side tool execution</strong>. The text, configurations, and data you enter into our tools are processed in your browser and are not uploaded to or stored on our servers.
           </p>
         </div>
 
@@ -190,7 +190,7 @@ export function Home() {
             <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
               <strong className="text-foreground text-xs uppercase tracking-wider">Leaking Credentials to Remote Servers</strong>
               <p className="text-xs leading-relaxed">
-                Pasting internal server logs, customer JSON data, or <code className="font-mono text-xs bg-muted px-1 rounded">.env</code> files into unknown third-party web tools risks exposing API keys and proprietary records. Quietbench runs in your browser sandbox, guaranteeing that data remains confidential.
+                Pasting internal server logs, customer JSON data, or <code className="font-mono text-xs bg-muted px-1 rounded">.env</code> files into remote web tools risks exposing API keys and proprietary records. Quietbench processes your tool inputs locally in your browser so they are not uploaded to our servers.
               </p>
             </div>
             <div className="border rounded-md p-4 bg-muted/20 flex flex-col gap-1.5">
@@ -224,7 +224,7 @@ export function Home() {
             Quietbench does not operate a database of user submissions. All formatting, regex evaluation, cron parsing, and color calculations occur on your local device. In the API Tester, HTTP requests are dispatched directly from your browser to your specified target endpoints without intermediate proxy servers.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Non-sensitive user preferences (such as light/dark mode and your last 20 API requests) are stored exclusively in your browser&apos;s <code className="font-mono text-xs bg-muted px-1 rounded">localStorage</code> and can be cleared at any time via your browser settings.
+            Your theme preference and up to 20 API Tester request records are stored in your browser&apos;s <code className="font-mono text-xs bg-muted px-1 rounded">localStorage</code> and can be cleared in your browser settings.
           </p>
         </div>
 
@@ -282,7 +282,7 @@ export function Home() {
                 Is any of my data sent to Quietbench servers when I use these tools?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                No. All formatting, calculations, regex matching, and YAML conversions execute entirely in your web browser. We do not operate an ingestion server and your inputs are never transmitted over the internet or saved to our infrastructure.
+                Formatting, calculations, regex matching, and YAML conversions run locally in your browser. Text and data entered into these tools are not uploaded to or stored on our servers. The API Tester sends HTTP requests directly from your browser to the endpoint you specify.
               </p>
             </div>
             <div className="pt-3">
@@ -298,7 +298,7 @@ export function Home() {
                 What data does Quietbench store in my browser?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Quietbench stores only two preference keys in your browser&apos;s localStorage: your theme preference (&quot;dark&quot; or &quot;light&quot;) and your last 20 API Tester requests (method and URL only). This data never leaves your device and can be cleared at any time.
+                Quietbench stores two items in your browser&apos;s localStorage: your theme preference (&quot;dark&quot; or &quot;light&quot;) and up to 20 API Tester request records (method, URL, generated ID, and timestamp). You can clear this data in your browser settings.
               </p>
             </div>
             <div className="pt-3">
@@ -314,7 +314,7 @@ export function Home() {
                 How do client-side developer tools differ from cloud-based tools?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Cloud-based tools send your inputs to a remote server for processing and return the output. Client-side tools use your browser&apos;s native JavaScript virtual machine to process inputs locally, eliminating network latency and preventing data exposure.
+                Cloud-based tools send inputs to a remote server for processing. Client-side tools process tool inputs in your browser; on Quietbench, those inputs are not uploaded to or stored on our servers.
               </p>
             </div>
           </div>
@@ -334,7 +334,7 @@ export function Home() {
                 "name": "Is any of my data sent to Quietbench servers when I use these tools?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. All formatting, calculations, regex matching, and YAML conversions execute entirely in your web browser. We do not operate an ingestion server and your inputs are never transmitted over the internet or saved to our infrastructure."
+                  "text": "Formatting, calculations, regex matching, and YAML conversions run locally in your browser. Text and data entered into these tools are not uploaded to or stored on our servers. The API Tester sends HTTP requests directly from your browser to the endpoint you specify."
                 }
               },
               {
@@ -350,7 +350,7 @@ export function Home() {
                 "name": "What data does Quietbench store in my browser?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Quietbench stores only two preference keys in your browser's localStorage: your theme preference ('dark' or 'light') and your last 20 API Tester requests (method and URL only). This data never leaves your device and can be cleared at any time."
+                  "text": "Quietbench stores two items in your browser's localStorage: your theme preference (\"dark\" or \"light\") and up to 20 API Tester request records (method, URL, generated ID, and timestamp). You can clear this data in your browser settings."
                 }
               },
               {
@@ -366,7 +366,7 @@ export function Home() {
                 "name": "How do client-side developer tools differ from cloud-based tools?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Cloud-based tools send your inputs to a remote server for processing and return the output. Client-side tools use your browser's native JavaScript virtual machine to process inputs locally, eliminating network latency and preventing data exposure."
+                  "text": "Cloud-based tools send inputs to a remote server for processing. Client-side tools process tool inputs in your browser; on Quietbench, those inputs are not uploaded to or stored on our servers."
                 }
               }
             ]

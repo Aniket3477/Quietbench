@@ -386,7 +386,7 @@ export function ContrastChecker() {
             Quietbench Contrast Checker executes all calculations directly in your browser tab. Relative luminance is computed using pure JavaScript sRGB gamma decompression and linear photometric weighting (<code className="font-mono text-xs bg-muted px-1 rounded">0.2126R + 0.7152G + 0.0722B</code>).
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Your color codes, brand design palettes, and interface specifications are never transmitted across the internet or stored on external servers.
+            Your color codes, brand design palettes, and interface specifications are processed locally in your browser and are not uploaded to our servers.
           </p>
         </div>
 
@@ -484,7 +484,7 @@ export function ContrastChecker() {
                 Are my tested brand colors stored or tracked?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                No. All calculations occur locally in your browser. No color values, hex strings, or design metadata are sent to our servers or stored in any analytics database.
+                Color values and palette inputs are processed locally in your browser and are not uploaded to or stored on our servers.
               </p>
             </div>
           </div>
@@ -538,7 +538,7 @@ export function ContrastChecker() {
                     "name": "Are my tested brand colors stored or tracked?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "No. All calculations occur locally in your browser. No color values, hex strings, or design metadata are sent to our servers or stored in any analytics database."
+                      "text": "Color values and palette inputs are processed locally in your browser and are not uploaded to or stored on our servers."
                     }
                   }
                 ]

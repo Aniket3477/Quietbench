@@ -20,7 +20,7 @@ export function TermsOfService() {
 
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">2. The Service</h2>
         <p>
-          Quietbench provides free developer tools — a JSON formatter, regex tester, cron builder, contrast checker, API tester, and .env converter. Every tool runs entirely in your browser: your inputs are processed locally and are not sent to us. There are no accounts and no sign-up.
+          Quietbench provides free developer tools — a JSON formatter, regex tester, cron builder, contrast checker, API tester, and .env converter. Inputs to the JSON formatter, regex tester, cron builder, contrast checker, and .env converter are processed locally in your browser and are not uploaded to or stored on our servers. There are no accounts and no sign-up.
         </p>
         <p className="mt-3">
           The API Tester sends requests directly from your browser to the endpoints you enter. You are responsible for the requests you send and the data you choose to include in them.
@@ -43,7 +43,7 @@ export function TermsOfService() {
 
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">6. Third-Party Services, Ads &amp; Affiliate Links</h2>
         <p>
-          The site displays advertising through Google AdSense. Google may use cookies to serve ads; that data is handled under <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Google's policies</a>, and you can opt out of personalised advertising via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Google Ads Settings</a>.
+          The site displays advertising through Google AdSense. Google and its advertising partners may use cookies to serve ads based on prior visits; that data is handled under <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Google's policies</a>, and you can opt out of personalised advertising via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Google Ads Settings</a>.
         </p>
         <p className="mt-3">
           Some outbound links, such as our DigitalOcean recommendation, are affiliate links: if you click through and sign up, we may earn a commission at no additional cost to you. Affiliate links are marked and disclosed where they appear. We are not responsible for the content or practices of third-party sites.

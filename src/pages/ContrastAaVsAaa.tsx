@@ -340,7 +340,7 @@ export function ContrastAaVsAaa() {
                 "name": "Is WCAG Level AAA required for legal compliance?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Most digital accessibility laws — including the Americans with Disabilities Act (ADA), Section 508 in the US, and the European Accessibility Act (EAA) — mandate WCAG 2.1 Level AA compliance. Level AAA is recommended for specialized reading portals but not legally required."
+                  "text": "No. Most digital accessibility laws — including the Americans with Disabilities Act (ADA), Section 508 in the US, and the European Accessibility Act (EAA) — mandate WCAG 2.1 Level AA compliance. W3C notes that Level AAA cannot be achieved across all content types without severely constraining branding and design flexibility."
                 }
               },
               {
@@ -348,7 +348,7 @@ export function ContrastAaVsAaa() {
                 "name": "What qualifies as 'large text' under WCAG guidelines?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Under WCAG 2.1, large text is defined as at least 18pt (24 CSS pixels) for normal font weights, or at least 14pt (approximately 18.66 CSS pixels) for bold text (font-weight 700 or higher)."
+                  "text": "Under WCAG 2.1, large text is defined as at least 18pt (which translates to 24 CSS pixels) for normal font weights, or at least 14pt (which translates to approximately 18.66 CSS pixels) for bold text (font-weight 700 or higher)."
                 }
               },
               {
@@ -356,7 +356,7 @@ export function ContrastAaVsAaa() {
                 "name": "Do contrast requirements apply to logos and disabled buttons?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "WCAG explicitly exempts brand logos, logotypes, and inactive/disabled user interface components from minimum contrast standards. However, maintaining readable disabled controls is good usability practice."
+                  "text": "WCAG explicitly exempts brand logos, logotypes, and inactive/disabled user interface components from minimum contrast standards. However, making disabled controls too faint still harms usability, so using high-contrast patterns with tooltip explanations is recommended."
                 }
               },
               {
@@ -364,7 +364,7 @@ export function ContrastAaVsAaa() {
                 "name": "Why does WCAG 2.1 require 3:1 contrast for UI components?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Success Criterion 1.4.11 was introduced to ensure that clickable elements, checkbox boundaries, text input borders, and essential navigation icons are clearly visible against adjacent surfaces."
+                  "text": "Success Criterion 1.4.11 was introduced to ensure that clickable elements, checkbox boundaries, text input borders, and essential navigation icons are clearly visible against adjacent surfaces, even for users who do not rely on screen readers."
                 }
               },
               {
