@@ -157,7 +157,7 @@ export function ApiTester() {
           <a 
             href="https://m.do.co/c/38f9e062d23d" 
             target="_blank" 
-            rel="sponsored noopener noreferrer" 
+            rel="sponsored nofollow noopener noreferrer"
             className="text-primary hover:underline font-semibold"
           >
             Try DigitalOcean App Platform →

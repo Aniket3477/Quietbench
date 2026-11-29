@@ -31,7 +31,7 @@ export function PrivacyPolicy() {
             <strong>Theme preference:</strong> the <code className="text-xs bg-muted px-1 py-0.5 rounded">theme</code> key stores <code className="text-xs bg-muted px-1 py-0.5 rounded">"dark"</code> or <code className="text-xs bg-muted px-1 py-0.5 rounded">"light"</code>.
           </li>
           <li>
-            <strong>API Tester history:</strong> the <code className="text-xs bg-muted px-1 py-0.5 rounded">apiHistory</code> key stores up to 20 recent request records, including each HTTP method, URL, generated record ID, and timestamp. Older records are dropped when a new request is saved.
+            <strong>API Tester history:</strong> the <code className="text-xs bg-muted px-1 py-0.5 rounded">apiHistory</code> key stores up to 20 recent request records, including each HTTP method, URL, generated record ID, and timestamp. Older records are dropped when a new request is saved. URLs you enter, including any query parameters, are saved in this history.
           </li>
         </ul>
         <p className="mt-3 text-sm">
@@ -63,6 +63,11 @@ export function PrivacyPolicy() {
           . You can also block or delete cookies using your browser&apos;s privacy or site settings; available controls vary by browser.
         </p>
 
+        <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">Consent Messages (EEA, UK and Switzerland)</h2>
+        <p>
+          Visitors in the European Economic Area, the United Kingdom and Switzerland may see a consent message provided by Google. It lets you accept or manage your choices for personalized advertising, and Google stores your choice using cookies or similar technologies. You can change your choice later using the privacy and cookie settings link provided by the message, if available.
+        </p>
+
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">Google Fonts</h2>
         <p>
           This site requests the Inter and JetBrains Mono fonts from Google Fonts. When your browser requests those font files, Google receives the request, including your IP address and standard HTTP headers such as your user agent. See{' '}
@@ -70,6 +75,11 @@ export function PrivacyPolicy() {
             Google&apos;s Privacy Policy
           </a>{' '}
           for information about Google&apos;s handling of that data.
+        </p>
+
+        <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">Third-Party Links</h2>
+        <p>
+          Quietbench may contain links to third-party websites, including affiliate links. Those sites have their own privacy practices, which we do not control.
         </p>
 
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">Changes to This Policy</h2>
@@ -83,6 +93,9 @@ export function PrivacyPolicy() {
           <a href="/contact/" className="text-primary hover:underline font-semibold">Contact page</a>{' '}
           or email{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline font-semibold break-all">{CONTACT_EMAIL}</a>.
+        </p>
+        <p className="mt-3">
+          If you email us, we receive your email address and the content of your message, and we use it only to reply to you.
         </p>
 
         <p className="mt-8 pt-4 border-t text-xs text-muted-foreground/70">

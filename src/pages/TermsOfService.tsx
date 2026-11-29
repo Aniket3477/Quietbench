@@ -65,7 +65,7 @@ export function TermsOfService() {
         </p>
 
         <p className="mt-8 pt-4 border-t text-xs text-muted-foreground/70">
-          Last updated: September 30, 2026.
+          Last updated: November 29, 2026.
         </p>
       </div>
     </div>
